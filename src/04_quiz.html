@@ -1,0 +1,739 @@
+<!-- ============================================================
+     بنك الأسئلة الشامل (26 سؤالًا)
+     ============================================================ -->
+<section id="quiz" class="section-block" aria-labelledby="quizTitle">
+  <p class="section-kicker"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg> قياس الفهم والتطبيق</p>
+  <h2 id="quizTitle" class="section-title">بنك الأسئلة الشامل</h2>
+  <p class="section-lead">26 سؤالًا تغطي الدروس التسعة: 12 سؤال اختيار من متعدد، و8 أسئلة صح/خطأ، و6 أسئلة تفكير عميق للفائقين. اختر الإجابة لترى التغذية الراجعة والشرح فورًا، واستخدم زر «عرض الإجابة النموذجية» في أسئلة التفكير العميق.</p>
+
+  <div class="quiz-intro">
+    <div class="quiz-intro-card">
+      <h3>كيف تستخدم بنك الأسئلة؟</h3>
+      <p>حاول الإجابة قبل كشف الحل. في أسئلة الاختيار من متعدد توجد إجابة صحيحة واحدة فقط، وبعد اختيارك يظهر لون أخضر للإجابة الصحيحة وأحمر للاختيار الخاطئ مع شرح مفصل. أما أسئلة التفكير العميق فتقيس مهارات التحليل والتركيب والتقويم، ولا تُحتسب ضمن المجموع الموضوعي. يمكنك إعادة المحاولة في أي وقت بزر «إعادة المحاولة».</p>
+    </div>
+    <div class="quiz-intro-card">
+      <h3>جدول المواصفات</h3>
+      <p>توزيع الأسئلة الموضوعية (20 سؤالًا) مقابل أسئلة الإثراء (6 أسئلة):</p>
+      <div class="blueprint" role="group" aria-label="توزيع أنواع الأسئلة">
+        <div><b>12</b><span>اختيار من متعدد</span></div>
+        <div><b>08</b><span>صح / خطأ</span></div>
+        <div><b>06</b><span>تفكير عميق</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="score-panel no-print" role="group" aria-label="نتيجتك في الأسئلة الموضوعية">
+    <div class="score-group">
+      <span class="score-item"><b id="answeredCount">0</b> من <b id="quizTotal">20</b> سؤالًا موضوعيًا</span>
+      <span class="score-item"><b id="correctCount">0</b> إجابة صحيحة</span>
+    </div>
+    <button id="resetQuiz" class="quiz-reset" type="button" aria-label="إعادة محاولة جميع الأسئلة">
+      <svg class="ico" aria-hidden="true"><use href="#i-reset"/></svg> إعادة المحاولة
+    </button>
+  </div>
+  <p id="quizStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <!-- ============ أولًا: الاختيار من متعدد ============ -->
+  <div class="quiz-section">
+    <div class="quiz-section-head">
+      <h3>أولًا: أسئلة الاختيار من متعدد</h3>
+      <span class="badge badge-purple">12 سؤالًا</span>
+    </div>
+    <p>اختر إجابة واحدة صحيحة من بين البدائل. المشتتات مصممة لتشبه الأخطاء الشائعة في الفهم، فاقرأ كل بديل بتمعن.</p>
+
+    <article class="quiz" id="q1" data-type="mcq" data-answer="ب — إحصاءات سكانية نشرتها الحكومة قبل سنوات." aria-labelledby="q1-stem">
+      <div class="quiz-head"><span class="q-no">Q1</span><span class="badge q-badge">MCQ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">5-1</span></div>
+      <h4 class="quiz-stem" id="q1-stem">أي مما يأتي يمثل بيانات ثانوية؟</h4>
+      <div class="options" role="group" aria-labelledby="q1-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">استبيان يوزعه الباحث على زملائه هذا الأسبوع.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ب</span><span class="opt-text">إحصاءات سكانية نشرتها الحكومة قبل سنوات.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">ملاحظات يسجلها الباحث أثناء تجربة صفية.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">مقابلات يجريها الفريق لجمع آراء أولياء الأمور.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> البيانات الثانوية موجودة مسبقًا وجُمعت لغرض سابق، ثم تُعاد استخدامها. أما الاستبيان والمقابلات والملاحظات فهي طرق لجمع بيانات أولية مباشرة للغرض الحالي.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ب</strong> — إحصاءات سكانية نشرتها الحكومة قبل سنوات.</p>
+    </article>
+
+    <article class="quiz" id="q2" data-type="mcq" data-answer="ج — عينة طبقية بحسب الصف، مع نسبة مناسبة من كل صف." aria-labelledby="q2-stem">
+      <div class="quiz-head"><span class="q-no">Q2</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تطبيق</span><span class="badge q-lesson">5-1</span></div>
+      <h4 class="quiz-stem" id="q2-stem">تريد مدرسة دراسة رأي طلاب الصفوف الثلاثة في مواعيد الأنشطة، وتعلم أن آراء الصفوف تختلف. ما أنسب طريقة لأخذ العينة؟</h4>
+      <div class="options" role="group" aria-labelledby="q2-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">اختيار أول 50 طالبًا يدخلون المبنى.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">استطلاع إلكتروني مفتوح لجميع الطلاب.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ج</span><span class="opt-text">عينة طبقية بحسب الصف، مع نسبة مناسبة من كل صف.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">اختيار 50 طالبًا من فريق كرة القدم.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> المعاينة الطبقية بحسب الصف تضمن تمثيل الصفوف جميعًا عندما تختلف آراؤها. والخياران «أ» و«د» اختيار غير عشوائي يستبعد فئات، والخيار «ب» يعرّض النتيجة لتحيز الاختيار الذاتي.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ج</strong> — عينة طبقية بحسب الصف، مع نسبة مناسبة من كل صف.</p>
+    </article>
+
+    <article class="quiz" id="q3" data-type="mcq" data-answer="ج — التحقق من المصدر؛ فإن كانت خطأ إدخال تُصحح أو تعامل كمفقودة." aria-labelledby="q3-stem">
+      <div class="quiz-head"><span class="q-no">Q3</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تحليل</span><span class="badge q-lesson">5-2</span></div>
+      <h4 class="quiz-stem" id="q3-stem">في جدول استبيان، وردت قيمة العمر 210 سنوات لطالب. ما التصرف المنهجي الأنسب؟</h4>
+      <div class="options" role="group" aria-labelledby="q3-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">حذف الصف مباشرة لأن القيمة شاذة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">ترك القيمة كما هي لأن حذف الشواذ ممنوع دائمًا.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ج</span><span class="opt-text">التحقق من المصدر؛ فإن كانت خطأ إدخال تُصحح أو تعامل كمفقودة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">استبدالها فورًا بالمتوسط من دون فحص.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> القيمة الشاذة ليست خطأً بالضرورة؛ لذا نبدأ بتحديد سببها. القيمة 210 غير واقعية وتشير غالبًا إلى خطأ إدخال، لكن التصحيح أو المعاملة كمفقودة يحتاج تحققًا. الحذف التلقائي والتعويض الأعمى قراران غير منهجيين.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ج</strong> — التحقق من المصدر؛ فإن كانت خطأ إدخال تُصحح أو تعامل كمفقودة.</p>
+    </article>
+
+    <article class="quiz" id="q4" data-type="mcq" data-answer="ب — تحويل البيانات إلى نطاق من 0 إلى 1 باستخدام الحد الأدنى والأعلى." aria-labelledby="q4-stem">
+      <div class="quiz-head"><span class="q-no">Q4</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تطبيق</span><span class="badge q-lesson">5-2</span></div>
+      <h4 class="quiz-stem" id="q4-stem">أي مما يأتي يصف تحجيم Min–Max وصفًا صحيحًا؟</h4>
+      <div class="options" role="group" aria-labelledby="q4-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">تحويل البيانات إلى متوسط 0 وانحراف معياري 1.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ب</span><span class="opt-text">تحويل البيانات إلى نطاق من 0 إلى 1 باستخدام الحد الأدنى والأعلى.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">دمج جدولين عبر مفتاح مشترك.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">حذف السجلات المكررة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> Min–Max يحوّل القيم وفق <code>(x − min) / (max − min)</code>، فتصبح أصغر قيمة 0 وأكبرها 1. الخيار «أ» هو التوحيد القياسي، و«ج» هو الربط، و«د» عملية تنظيف وليست تحجيمًا.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ب</strong> — تحويل البيانات إلى نطاق من 0 إلى 1 باستخدام الحد الأدنى والأعلى.</p>
+    </article>
+
+    <article class="quiz" id="q5" data-type="mcq" data-answer="ج — لها ترخيص أو شروط استخدام، ويجب التحقق من مناسبتها للسؤال وإسنادها إلى مصدرها." aria-labelledby="q5-stem">
+      <div class="quiz-head"><span class="q-no">Q5</span><span class="badge q-badge">MCQ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">5-3</span></div>
+      <h4 class="quiz-stem" id="q5-stem">أي العبارات الآتية صحيحة عن البيانات المفتوحة؟</h4>
+      <div class="options" role="group" aria-labelledby="q5-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">متاحة للعموم، لذلك يمكن استخدامها بلا أي شروط.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">الوصول إليها عبر API يلغي ترخيصها.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ج</span><span class="opt-text">لها ترخيص أو شروط استخدام، ويجب التحقق من مناسبتها للسؤال وإسنادها إلى مصدرها.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">ذكر المصدر وحده يثبت أن بياناتها صحيحة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> «المفتوحة» تعني إتاحة الوصول وفق ترخيص، لا التنازل عن الشروط. والوصول عبر API لا يلغي الترخيص، والإسناد يساعد على المراجعة لكنه لا يثبت الجودة؛ فالجودة تُقيَّم بتقييم المصدر والمنهج.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ج</strong> — لها ترخيص أو شروط استخدام، ويجب التحقق من مناسبتها للسؤال وإسنادها إلى مصدرها.</p>
+    </article>
+
+    <article class="quiz" id="q6" data-type="mcq" data-answer="أ — نرفض H₀؛ والنتيجة ذات دلالة إحصائية وفق α = 0.05." aria-labelledby="q6-stem">
+      <div class="quiz-head"><span class="q-no">Q6</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تطبيق</span><span class="badge q-lesson">6-1</span></div>
+      <h4 class="quiz-stem" id="q6-stem">في اختبار فرضيات كانت القيمة الاحتمالية <code>p = 0.03</code> ومستوى الدلالة <code>α = 0.05</code>. ما الاستنتاج الصحيح؟</h4>
+      <div class="options" role="group" aria-labelledby="q6-stem">
+        <button class="option" type="button" data-correct="true"><span class="opt-key">أ</span><span class="opt-text">نرفض H₀؛ والنتيجة ذات دلالة إحصائية وفق α = 0.05.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">نقبل H₀؛ لأن 0.03 أكبر من 0.05.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">نرفض H₁ ونثبت H₀ يقينًا.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">النتيجة غير دالة؛ لأن p أكبر من 0.01.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> بما أن <code>p ≤ α</code> نرفض H₀، وتكون النتيجة ذات دلالة إحصائية وفق مستوى الدلالة المحدد مسبقًا 0.05. ولا يعني ذلك إثبات H₁ يقينًا، ولا يجوز تغيير α إلى 0.01 بعد رؤية النتيجة.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>أ</strong> — نرفض H₀؛ والنتيجة ذات دلالة إحصائية وفق α = 0.05.</p>
+    </article>
+
+    <article class="quiz" id="q7" data-type="mcq" data-answer="ج — RMSE." aria-labelledby="q7-stem">
+      <div class="quiz-head"><span class="q-no">Q7</span><span class="badge q-badge">MCQ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">6-2</span></div>
+      <h4 class="quiz-stem" id="q7-stem">أي مؤشر يعطي وزنًا أكبر للأخطاء الكبيرة ويُقاس بوحدات متغير الاستجابة؟</h4>
+      <div class="options" role="group" aria-labelledby="q7-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">R² (معامل التحديد).</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">MAE (متوسط الخطأ المطلق).</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ج</span><span class="opt-text">RMSE (جذر متوسط مربع الخطأ).</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">p-value (القيمة الاحتمالية).</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> RMSE ترفع الفروق إلى مربع فتعطي الأخطاء الكبيرة وزنًا أكبر، وتكون بوحدات متغير الاستجابة. MAE متوسط الفروق المطلقة وأقل حساسية للقيم المتطرفة، وR² تقيس التباين المفسر، وp-value أداة في اختبار الفرضيات.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ج</strong> — RMSE (جذر متوسط مربع الخطأ).</p>
+    </article>
+
+    <article class="quiz" id="q8" data-type="mcq" data-answer="ب — خريطة حرارية: الفصول صفوفًا والمواد أعمدة واللون للمتوسط، مع مفتاح." aria-labelledby="q8-stem">
+      <div class="quiz-head"><span class="q-no">Q8</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تطبيق</span><span class="badge q-lesson">6-3</span></div>
+      <h4 class="quiz-stem" id="q8-stem">لمقارنة متوسط درجات أربعة فصول في ثلاث مواد دراسية معًا من نظرة واحدة، أي تمثيل أنسب؟</h4>
+      <div class="options" role="group" aria-labelledby="q8-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">مخطط خطي للمتوسط عبر الزمن.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ب</span><span class="opt-text">خريطة حرارية: الفصول صفوفًا والمواد أعمدة واللون للمتوسط، مع مفتاح.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">مخطط دائري لدرجات كل المواد.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">مخطط مبعثر لنقطتين كميتين فقط.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> البيانات شبكة 4 صفوف × 3 أعمدة، ولدينا قيمة ثالثة هي المتوسط؛ فالخريطة الحرارية مع مفتاح ألوان هي الأنسب. المخطط الخطي يحتاج بُعدًا زمنيًا، والمبعثر يحتاج متغيرين كميين، والمخطط الدائري لا يناسب مقارنة توليفات كثيرة بدقة.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ب</strong> — خريطة حرارية: الفصول صفوفًا والمواد أعمدة واللون للمتوسط، مع مفتاح.</p>
+    </article>
+
+    <article class="quiz" id="q9" data-type="mcq" data-answer="ج — تدريب نموذج على رسائل مصنفة مسبقًا «مزعج» أو «عادي» للتنبؤ برسائل جديدة." aria-labelledby="q9-stem">
+      <div class="quiz-head"><span class="q-no">Q9</span><span class="badge q-badge">MCQ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">7-1</span></div>
+      <h4 class="quiz-stem" id="q9-stem">أي مما يأتي مثال على التعلم الخاضع للإشراف؟</h4>
+      <div class="options" role="group" aria-labelledby="q9-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">تجميع العملاء إلى مجموعات متشابهة من دون وسوم.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">تدريب روبوت على المشي عبر مكافآت من البيئة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ج</span><span class="opt-text">تدريب نموذج على رسائل مصنفة مسبقًا «مزعج» أو «عادي» للتنبؤ برسائل جديدة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">البحث عن بنية مخفية في بيانات بلا أهداف.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> «أ» تجميع، و«ب» تعلم معزز، و«د» تعلم غير خاضع للإشراف. أما «ج» فيستخدم أمثلة موسومة بالإجابة الصحيحة، ثم يتعلم الربط بين سمات الرسالة وفئتها؛ فهو تعلم خاضع للإشراف (تصنيف).</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ج</strong> — تدريب نموذج على رسائل مصنفة مسبقًا «مزعج» أو «عادي» للتنبؤ برسائل جديدة.</p>
+    </article>
+
+    <article class="quiz" id="q10" data-type="mcq" data-answer="ب — البيانات غير الممثلة قد تنقل التحيز إلى قرارات النموذج، فيجب فحص العدالة والرقابة البشرية." aria-labelledby="q10-stem">
+      <div class="quiz-head"><span class="q-no">Q10</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">7-1</span></div>
+      <h4 class="quiz-stem" id="q10-stem">درّبت شركة نموذجًا على سير ذاتية لموظفين حاليين، وكانت بياناتها التاريخية أقل تمثيلًا لفئة معينة. ما التحليل الأدق؟</h4>
+      <div class="options" role="group" aria-labelledby="q10-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">النموذج محايد تلقائيًا لأن التدريب يتم آليًا.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ب</span><span class="opt-text">البيانات غير الممثلة قد تنقل التحيز إلى قرارات النموذج، فيجب فحص العدالة والرقابة البشرية.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">زيادة عدد الطبقات ستحل مشكلة التحيز دائمًا.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">وجود وسوم يعني أن البيانات خالية من التحيز.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> الآلية لا تضمن الحياد؛ فالنموذج يتعلم من بيانات ووسوم قد تعكس تحيزات الماضي. وزيادة العمق لا تعالج مشكلة في البيانات، بل قد تضخمها. المطلوب فحص تمثيل الفئات، وقياس الأداء والعدالة لكل مجموعة، وإبقاء الإنسان في قرارات التوظيف المهمة.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ب</strong> — البيانات غير الممثلة قد تنقل التحيز إلى قرارات النموذج، فيجب فحص العدالة والرقابة البشرية.</p>
+    </article>
+
+    <article class="quiz" id="q11" data-type="mcq" data-answer="أ — النموذج يؤدي أداءً ممتازًا على بيانات التدريب لكنه يضعف على بيانات جديدة." aria-labelledby="q11-stem">
+      <div class="quiz-head"><span class="q-no">Q11</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تحليل</span><span class="badge q-lesson">7-2</span></div>
+      <h4 class="quiz-stem" id="q11-stem">أي وصف صحيح لفرط التخصيص (Overfitting)؟</h4>
+      <div class="options" role="group" aria-labelledby="q11-stem">
+        <button class="option" type="button" data-correct="true"><span class="opt-key">أ</span><span class="opt-text">النموذج يؤدي أداءً ممتازًا على بيانات التدريب لكنه يضعف على بيانات جديدة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ب</span><span class="opt-text">النموذج يفشل في حفظ بيانات التدريب.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">النموذج لا يحتاج إلى بيانات تقييم منفصلة.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">هو مجرد زيادة في عدد عقد الإدخال.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> فرط التخصيص يعني أن الشبكة حفظت تفاصيل التدريب وضوضاءه، فتبدو دقيقتها عالية على التدريب لكنها لا تعمم على بيانات جديدة. ولهذا نقيّم على بيانات تحقق/اختبار منفصلة، ونضبط التنظيم والبنية.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>أ</strong> — النموذج يؤدي أداءً ممتازًا على بيانات التدريب لكنه يضعف على بيانات جديدة.</p>
+    </article>
+
+    <article class="quiz" id="q12" data-type="mcq" data-answer="ب — لأن هدفه توليد الرمز التالي وفق توزيع احتمالي، فقد ينتج ما يبدو كمرجع دون تحقق مدمج من صحته." aria-labelledby="q12-stem">
+      <div class="quiz-head"><span class="q-no">Q12</span><span class="badge q-badge">MCQ</span><span class="badge q-level">تحليل</span><span class="badge q-lesson">7-3</span></div>
+      <h4 class="quiz-stem" id="q12-stem">لماذا قد يخترع نموذج لغوي كبير مرجعًا غير موجود ويقدّمه بصياغة مقنعة؟</h4>
+      <div class="options" role="group" aria-labelledby="q12-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">أ</span><span class="opt-text">لأنه يبحث في قاعدة حقائق مدمجة ويتأكد من صحة كل مرجع.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ب</span><span class="opt-text">لأن هدفه توليد الرمز التالي وفق توزيع احتمالي، فقد ينتج ما يبدو كمرجع دون تحقق مدمج من صحته.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ج</span><span class="opt-text">لأن RLHF يضمن له الصحة في كل مخرج.</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">د</span><span class="opt-text">لأن كل مخرجاته منسوخة حرفيًا من مصادر حقيقية.</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> النموذج يختار ما هو معقول إحصائيًا، لا ما هو صحيح واقعيًا. وقد تولّد الشبكة تفاصيل تشبه شكل المرجع (مؤلف، سنة، عنوان) من دون أن تكون موجودة. وRLHF يحسّن الأسلوب واتباع التعليمات، لكنه لا يضمن الحقيقة؛ والتحقق من المراجع في مصادرها الأصلية ضرورة.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>ب</strong> — لأن هدفه توليد الرمز التالي وفق توزيع احتمالي، فقد ينتج ما يبدو كمرجع دون تحقق مدمج من صحته.</p>
+    </article>
+  </div>
+
+  <!-- ============ ثانيًا: صح / خطأ ============ -->
+  <div class="quiz-section">
+    <div class="quiz-section-head">
+      <h3>ثانيًا: أسئلة صح / خطأ</h3>
+      <span class="badge badge-purple">8 أسئلة</span>
+    </div>
+    <p>احكم على العبارة بصح أو خطأ، ثم اقرأ التبرير. بعض العبارات صحيحة جزئيًا؛ انتبه إلى الكلمات الحاسمة مثل «دائمًا» و«وحده».</p>
+
+    <article class="quiz" id="q13" data-type="tf" data-answer="خطأ." aria-labelledby="q13-stem">
+      <div class="quiz-head"><span class="q-no">Q13</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">5-1</span></div>
+      <h4 class="quiz-stem" id="q13-stem">كلما زاد حجم العينة زادت قدرتها على إصلاح التحيز الناتج عن طريقة اختيارها.</h4>
+      <div class="options" role="group" aria-labelledby="q13-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> زيادة الحجم تقلل الخطأ العشوائي، لكنها لا تصحح التحيز المنهجي الناتج عن طريقة الاختيار. العينة الكبيرة من فئة واحدة تبقى غير ممثلة للمجتمع، وقد تعطي ثقة أكبر في نتيجة خاطئة.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>خطأ</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q14" data-type="tf" data-answer="صح." aria-labelledby="q14-stem">
+      <div class="quiz-head"><span class="q-no">Q14</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">5-2</span></div>
+      <h4 class="quiz-stem" id="q14-stem">التوحيد القياسي يحوّل البيانات إلى صيغة متوسطها 0 وانحرافها المعياري 1.</h4>
+      <div class="options" role="group" aria-labelledby="q14-stem">
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> التوحيد القياسي يطرح المتوسط من كل قيمة ثم يقسم على الانحراف المعياري: <code>z = (x − x̄) / s</code>. فتصبح القيمة الجديدة عدد الانحرافات المعيارية عن المتوسط، ويكون متوسط البيانات 0 وانحرافها المعياري 1.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>صح</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q15" data-type="tf" data-answer="خطأ." aria-labelledby="q15-stem">
+      <div class="quiz-head"><span class="q-no">Q15</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">5-3</span></div>
+      <h4 class="quiz-stem" id="q15-stem">ذكر المصدر وحده يثبت أن البيانات المفتوحة موثوقة.</h4>
+      <div class="options" role="group" aria-labelledby="q15-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> الإسناد يساعد الآخرين على العثور على البيانات وتقييمها ومراجعة التحليل، لكنه لا يثبت جودتها. تبقى جودة المصدر والمنهج بحاجة إلى تقييم مستقل: من الجهة الناشرة؟ وكيف جُمعت؟ وما تعريفاتها وتاريخ تحديثها؟</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>خطأ</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q16" data-type="tf" data-answer="خطأ." aria-labelledby="q16-stem">
+      <div class="quiz-head"><span class="q-no">Q16</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">6-1</span></div>
+      <h4 class="quiz-stem" id="q16-stem">عدم رفض H₀ يعني أن البيانات أثبتت أن H₀ صحيحة.</h4>
+      <div class="options" role="group" aria-labelledby="q16-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> عدم الرفض معناه أن البيانات لم تقدّم دليلًا كافيًا ضد H₀، وليس إثباتًا لصحتها. وقد يكون السبب صغر العينة أو ضعف الاختبار أو قلة البيانات، فلا يصح تحويل «عدم الرفض» إلى «إثبات الصحة».</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>خطأ</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q17" data-type="tf" data-answer="خطأ." aria-labelledby="q17-stem">
+      <div class="quiz-head"><span class="q-no">Q17</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">6-2</span></div>
+      <h4 class="quiz-stem" id="q17-stem">إضافة متغيرات تفسيرية أكثر إلى نموذج الانحدار تضمن دائمًا تنبؤًا أفضل.</h4>
+      <div class="options" role="group" aria-labelledby="q17-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> إدخال متغيرات أكثر قد يضيف معلومات مفيدة، لكنه قد يضيف أيضًا ضوضاء أو تشويشًا أو يسبب فرط تخصيص. لذلك لا بد من تقييم النموذج واختيار المتغيرات المناسبة، ومقارنة أدائه على بيانات لم تُستخدم في بنائه.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>خطأ</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q18" data-type="tf" data-answer="صح." aria-labelledby="q18-stem">
+      <div class="quiz-head"><span class="q-no">Q18</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">تطبيق</span><span class="badge q-lesson">6-3</span></div>
+      <h4 class="quiz-stem" id="q18-stem">إذا تراكبت نقاط كثيرة في المخطط المبعثر، يمكن استخدام الشفافية أو تجميع النقاط في خلايا لتوضيح الكثافة.</h4>
+      <div class="options" role="group" aria-labelledby="q18-stem">
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> التراكب الزائد يخفي الكثافة الحقيقية. من الحلول: الشفافية، أو تجميع النقاط في خلايا (Binning)، أو خرائط الكثافة ثنائية الأبعاد، أو إضافة تشتت بسيط. الخريطة الحرارية العامة قد تناسب بعض الحالات، لكنها ليست حلًا تلقائيًا لكل تراكب.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>صح</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q19" data-type="tf" data-answer="خطأ." aria-labelledby="q19-stem">
+      <div class="quiz-head"><span class="q-no">Q19</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">7-1</span></div>
+      <h4 class="quiz-stem" id="q19-stem">التجميع يثبت وجود مجموعات «طبيعية» حقيقية في البيانات.</h4>
+      <div class="options" role="group" aria-labelledby="q19-stem">
+        <button class="option" type="button" data-correct="false"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="true"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> التجميع يقترح بنية تجميعية محتملة وفق السمات ومقياس التشابه والإعدادات التي يحددها المصمم. وقد تتغير النتيجة بتغير المقياس أو عدد العناقيد، وهو لا يثبت أن هذه المجموعات «طبيعية» أو حقيقية؛ الإنسان هو من يفسر معناها.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>خطأ</strong>.</p>
+    </article>
+
+    <article class="quiz" id="q20" data-type="tf" data-answer="صح." aria-labelledby="q20-stem">
+      <div class="quiz-head"><span class="q-no">Q20</span><span class="badge q-badge">صح / خطأ</span><span class="badge q-level">فهم</span><span class="badge q-lesson">7-2</span></div>
+      <h4 class="quiz-stem" id="q20-stem">فرط التخصيص يحصل عندما يحقق النموذج أداءً جيدًا على بيانات التدريب لكنه لا يعمم جيدًا على بيانات جديدة.</h4>
+      <div class="options" role="group" aria-labelledby="q20-stem">
+        <button class="option" type="button" data-correct="true"><span class="opt-key">ص</span><span class="opt-text">صح</span><span class="opt-mark" aria-hidden="true"></span></button>
+        <button class="option" type="button" data-correct="false"><span class="opt-key">خ</span><span class="opt-text">خطأ</span><span class="opt-mark" aria-hidden="true"></span></button>
+      </div>
+      <div class="quiz-feedback" aria-live="off"></div>
+      <div class="quiz-explain"><strong>الشرح:</strong> هذا هو التعريف العملي لفرط التخصيص: حفظ تفاصيل التدريب وضوضاءه بدلًا من تعلم النمط العام. ولذلك يُقاس الأداء على بيانات تحقق أو اختبار منفصلة لم تُستخدم في تعديل المعلمات، ولا يكفي انخفاض خطأ التدريب وحده.</div>
+      <p class="print-answer">الإجابة الصحيحة: <strong>صح</strong>.</p>
+    </article>
+  </div>
+
+  <!-- ============ ثالثًا: التفكير العميق ============ -->
+  <div class="quiz-section">
+    <div class="quiz-section-head">
+      <h3>ثالثًا: أسئلة التفكير العميق والاستنتاج</h3>
+      <span class="badge badge-purple">6 أسئلة</span>
+    </div>
+    <p>أسئلة إثراء للفائقين تقيس التحليل والتركيب والتقويم. اكتب إجابتك في دفترك أولًا، ثم اضغط الزر لعرض إجابة نموذجية للمقارنة.</p>
+
+    <article class="quiz" id="q21" data-type="deep" aria-labelledby="q21-stem">
+      <div class="quiz-head"><span class="q-no">Q21</span><span class="badge q-badge">تفكير عميق</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">5-1 · 5-2</span></div>
+      <h4 class="quiz-stem" id="q21-stem">أطلقت مدرسة استطلاعًا إلكترونيًا مفتوحًا عبر صفحتها، وحصلت على 500 استجابة، 78% منها تؤيد تمديد وقت الفساحة. يريد المدير تعميم النتيجة على جميع الطلاب، ولاحظ أحد المعلمين أن 60 استجابة منها تركت سؤال «الصف الدراسي» فارغًا. حلّل الموقف، ثم اقترح خطة بديلة.</h4>
+      <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="q21-answer"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="toggle-text">عرض الإجابة النموذجية</span></button>
+      <div class="model-answer" id="q21-answer">
+        <h4>إجابة نموذجية</h4>
+        <p><strong>1. تحليل العينة:</strong> 500 استجابة عدد كبير، لكن العينة اختيرت ذاتيًا: من شاء من الطلاب الذين وصلتهم الصفحة شارك. وقد يشارك أصحاب الرأي القوي أو من لديهم إنترنت واهتمام بالموضوع، فتكون العينة غير ممثلة للمجتمع. إذن 78% هي نسبة المؤيدين بين المستجيبين، وليست تقديرًا موثوقًا لنسبة جميع الطلاب؛ وحجم العينة الكبير لا يصحح تحيز الاختيار الذاتي.</p>
+        <p><strong>2. تحليل الفقد:</strong> 60 استجابة من 500 (12%) بلا صف دراسي، وهي نسبة لا يمكن تجاهلها. يجب فحص هل الفقد عشوائي أم مرتبط بصف معين أو بموقف معين؛ فإذا كان مرتبطًا، فإن حذف هذه السجلات أو تجاهلها قد يحرف النتيجة. تُفحص أنماط الفقد، وتُعرض النتائج مع/بدون هذه الحالات (تحليل حساسية) بدلًا من الاختيار الأعمى.</p>
+        <p><strong>3. الخطة البديلة:</strong> تحديد المجتمع (جميع الطلاب)، ثم بناء إطار من قوائم الفصول، واختيار عينة عشوائية طبقية بحسب الصف بنسب مناسبة. يُصمم استبيان قصير محايد، ويُتاح بطرق لا تستبعد فئة (ورقي وإلكتروني، أوقات مختلفة)، مع متابعة غير المستجيبين. تُنظف البيانات وتُوثق القرارات، ويُذكر حجم العينة ونسبة الاستجابة وفترة الثقة، وتُعرض النتائج بحذر دون تعميم 78%.</p>
+      </div>
+    </article>
+
+    <article class="quiz" id="q22" data-type="deep" aria-labelledby="q22-stem">
+      <div class="quiz-head"><span class="q-no">Q22</span><span class="badge q-badge">تفكير عميق</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">5-3</span></div>
+      <h4 class="quiz-stem" id="q22-stem">فريق يعدّ تقريرًا عن التعليم في خمس دول. وجد مجموعتين من البيانات المفتوحة تعطيان قيمًا مختلفة للمؤشر نفسه: إحداهما من موقع إلكتروني غير موثق، والأخرى من قاعدة دولية موثقة لكن آخر تحديث لها قبل ثلاث سنوات. اشرح كيف تتعامل مع الموقف.</h4>
+      <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="q22-answer"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="toggle-text">عرض الإجابة النموذجية</span></button>
+      <div class="model-answer" id="q22-answer">
+        <h4>إجابة نموذجية</h4>
+        <p><strong>1. لا تختر القيمة التي تعجبك:</strong> الاختلاف ليس سببًا لانتقاء الرقم الأنسب للرسالة، بل إشارة إلى ضرورة فحص التعريف والمنهج.</p>
+        <p><strong>2. افحص البيانات الوصفية:</strong> قارن تعريف المؤشر، ووحدة القياس، والفترة الزمنية، والتغطية الجغرافية، وطريقة الجمع أو التقدير، وتاريخ آخر تحديث، والإصدار. فقد يعود الاختلاف إلى اختلاف التعريف أو إلى مراجعات لاحقة أو إلى قيم مفقودة قُدّرت بطرق مختلفة.</p>
+        <p><strong>3. ارجع إلى المصدر الأول:</strong> تحقق من الجهة المنتجة الأصلية للبيانات وتوثيقها، واستخدم API إن كان متاحًا للحصول على البيانات والوصف معًا ضمن حدود الخدمة. القاعدة الدولية الموثقة قد تكون أقدم، لكن مصدرها أوضح؛ والموقع غير الموثق قد يكون أحدث ظاهريًا لكن منهجه مجهول.</p>
+        <p><strong>4. القرار والشفافية:</strong> إن أمكن، استخدم أحدث إصدار رسمي موثق مع ذكر تاريخه، أو اعرض القيمتين في تحليل حساسية مع تفسير الفرق. أسنِد البيانات كاملة (الجهة، اسم المجموعة، التاريخ، الرابط)، واذكر حدود المقارنة، ولا تحوّل اختلاف التقديرات إلى حكم قاطع على الدول.</p>
+      </div>
+    </article>
+
+    <article class="quiz" id="q23" data-type="deep" aria-labelledby="q23-stem">
+      <div class="quiz-head"><span class="q-no">Q23</span><span class="badge q-badge">تفكير عميق</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">6-1</span></div>
+      <h4 class="quiz-stem" id="q23-stem">دراسة على 500,000 مستخدم وجدت فرقًا مقداره 0.02 نقطة لصالح تصميم جديد، بقيمة احتمالية <code>p &lt; 0.001</code>. كتب فريق التسويق: «التصميم الجديد أفضل بفارق كبير». حلّل العبارة، ووضّح كيف تقرر إطلاق التصميم.</h4>
+      <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="q23-answer"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="toggle-text">عرض الإجابة النموذجية</span></button>
+      <div class="model-answer" id="q23-answer">
+        <h4>إجابة نموذجية</h4>
+        <p><strong>1. الدلالة الإحصائية:</strong> مع عينة ضخمة، حتى الفروق الضئيلة قد تصبح ذات دلالة إحصائية. قيمة <code>p &lt; 0.001</code> تعني أن فرقًا بهذا الحجم أو أكبر نادر الحدوث لو لم يكن هناك فرق حقيقي؛ فهي دليل قوي ضد H₀، لكنها ليست احتمال أن H₀ صحيحة، ولا تعني أن الفرق كبير.</p>
+        <p><strong>2. حجم الأثر:</strong> الفرق 0.02 نقطة صغير جدًا. كلمة «كبير» في عبارة التسويق تخلط بين قوة الدليل الإحصائي وحجم الأثر. يجب طلب فترة الثقة وحجم الأثر المعياري، ومقارنتهما بمعيار «الحد الأدنى للفرق المهم عمليًا» في هذا المنتج.</p>
+        <p><strong>3. قرار الإطلاق:</strong> يُقيَّم التصميم بمجموعة معايير: تكلفة التنفيذ، وأثره في رضا المستخدم وسلوكه، والأداء لدى الشرائح المختلفة، وإمكانية الوصول، والمخاطر، وتكلفة الصيانة. إن كان الفرق 0.02 نقطة بلا قيمة عملية ولا ميزة أخرى، فلا مبرر لإطلاقه لمجرد p الصغيرة. وإن كان ذا أثر عملي، يُطلق تدريجيًا مع تجربة مضبوطة ومراقبة، وتُوضح النتائج بفترة الثقة وحجم الأثر لا بعبارة «أفضل بفارق كبير».</p>
+      </div>
+    </article>
+
+    <article class="quiz" id="q24" data-type="deep" aria-labelledby="q24-stem">
+      <div class="quiz-head"><span class="q-no">Q24</span><span class="badge q-badge">تفكير عميق</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">6-2</span></div>
+      <h4 class="quiz-stem" id="q24-stem">وجد محلل ارتباطًا قويًا (<code>R² = 0.91</code>) بين مبيعات الآيس كريم وحالات الغرق في مدينة ساحلية، فاقترح منع بيع الآيس كريم لتقليل الغرق. حلّل الاستدلال.</h4>
+      <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="q24-answer"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="toggle-text">عرض الإجابة النموذجية</span></button>
+      <div class="model-answer" id="q24-answer">
+        <h4>إجابة نموذجية</h4>
+        <p><strong>1. ما تقوله النتيجة:</strong> R² = 0.91 تعني أن النموذج الخطي يفسر جزءًا كبيرًا من تباين حالات الغرق في بيانات العينة. هذه ملاءمة قوية، لكنها ليست دليلًا سببيًا.</p>
+        <p><strong>2. المتغير المربك:</strong> ارتفاع درجة الحرارة في الصيف يزيد إقبال الناس على شراء الآيس كريم وعلى السباحة في البحر، وبالتالي تزيد حالات الغرق. فالمتغير الثالث (الحرارة/الموسم) يفسر الارتباط الظاهري؛ والآيس كريم ليس السبب. وهناك عوامل أخرى محتملة مثل السياحة وكثافة المصطافين.</p>
+        <p><strong>3. تقييم الاقتراح:</strong> منع بيع الآيس كريم لن يقلل الغرق بدرجة ملحوظة، وقد يصرف الأنظار عن تدخلات فعالة مثل إنقاذ السباحين، وتوعية الأطفال، وتحديد مناطق السباحة، ومراقبة الطقس. القرار المبني على الارتباط وحده قد يكون مكلفًا وغير عادل.</p>
+        <p><strong>4. ما يلزم للحديث عن السببية:</strong> تصميم بحثي أقوى (تجربة أو دراسة شبه تجريبية أو بيانات زمنية/مقطعية مع ضبط الحرارة والموسم)، وفحص الافتراضات، والتحقق من البيانات المفقودة، واستخدام النموذج للتنبؤ داخل النطاق فقط. وحتى مع ذلك تبقى الحصافة مطلوبة قبل القرار.</p>
+      </div>
+    </article>
+
+    <article class="quiz" id="q25" data-type="deep" aria-labelledby="q25-stem">
+      <div class="quiz-head"><span class="q-no">Q25</span><span class="badge q-badge">تفكير عميق</span><span class="badge q-level">تركيب</span><span class="badge q-lesson">7-1 · 7-2</span></div>
+      <h4 class="quiz-stem" id="q25-stem">تخطط مدرسة لنظام يوصي بتوجيه الطلاب إلى مسار علمي أو أدبي، اعتمادًا على سجلات درجات وملاحظات سابقة، وتريد استخدام شبكة عصبية عميقة. اذكر نوع التعلم، ومخاطر التحيز وفرط التخصيص والصندوق الأسود، واقترح إجراءات عملية.</h4>
+      <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="q25-answer"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="toggle-text">عرض الإجابة النموذجية</span></button>
+      <div class="model-answer" id="q25-answer">
+        <h4>إجابة نموذجية</h4>
+        <p><strong>1. نوع التعلم:</strong> تعلم خاضع للإشراف (تصنيف)؛ فلدينا سجلات سابقة مع نتيجة معروفة (المسار الذي اختاره الطالب أو أداؤه اللاحق)، والنموذج يتعلم الربط بين السمات والفئة.</p>
+        <p><strong>2. مخاطر التحيز:</strong> قد تعكس السجلات والملاحظات توقعات قديمة أو تمييزًا ضد فئات معينة، أو تكون بعض الفئات قليلة التمثيل. واستخدام سمات مثل النوع أو العنوان أو المدرسة السابقة قد يعمل كمتغيرات بديلة تنقل التحيز. النموذج قد يضخم هذه الأنماط ويعيد إنتاجها في توصياته.</p>
+        <p><strong>3. فرط التخصيص والصندوق الأسود:</strong> مع بيانات محدودة قد يحفظ النموذج حالات التدريب ولا يعمم؛ لذا يلزم قسم تحقق/اختبار منفصل، ومقارنة مع نموذج أبسط قابل للتفسير، وضبط التنظيم. والشبكات العميقة قد تصعب تفسير أسباب التوصية للطالب وولي الأمر، وهذا مشكل في قرار مؤثر على مستقبل الطالب.</p>
+        <p><strong>4. إجراءات عملية:</strong> تحديد الغرض والمسؤولية بوضوح؛ تدقيق البيانات والوسوم؛ إزالة السمات الحساسة أو تبرير استخدامها؛ قياس الأداء والعدالة لكل مجموعة؛ إبقاء القرار النهائي للإنسان مع إمكانية الاعتراض؛ إشراك الطلاب وأولياء الأمور؛ اختبار تجريبي محدود ومراقبة مستمرة؛ الشفافية وتوثيق حدود النظام؛ وعدم اعتماده كقرار آلي نهائي.</p>
+      </div>
+    </article>
+
+    <article class="quiz" id="q26" data-type="deep" aria-labelledby="q26-stem">
+      <div class="quiz-head"><span class="q-no">Q26</span><span class="badge q-badge">تفكير عميق</span><span class="badge q-level">تقويم</span><span class="badge q-lesson">7-2 · 7-3</span></div>
+      <h4 class="quiz-stem" id="q26-stem">زميلك يبني مساعدًا دراسيًا بنموذج لغوي كبير. أضاف طبقات أكثر فلم تتحسن الدقة على بيانات الاختبار، وقال: «سأطلب منه ذكر 5 مراجع، وRLHF سيجعل الإجابات صحيحة دائمًا». حلّل المشكلتين، واقترح خطة تحقق.</h4>
+      <button class="answer-toggle" type="button" aria-expanded="false" aria-controls="q26-answer"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="toggle-text">عرض الإجابة النموذجية</span></button>
+      <div class="model-answer" id="q26-answer">
+        <h4>إجابة نموذجية</h4>
+        <p><strong>1. مشكلة زيادة العمق:</strong> إضافة طبقات ترفع عدد المعلمات والكلفة الحاسوبية، لكنها لا تضمن تحسن الأداء أو التعميم. ثبات الدقة على بيانات الاختبار قد يعني أن النموذج يعاني فرط تخصيص، أو أن البيانات قليلة/تحتاج تنظيمًا، أو أن معدل التعلم والإعدادات غير مناسبة. الحل ليس مزيدًا من الطبقات، بل فحص منحنيات التدريب/التحقق، ومقارنة نموذج أصغر، وتحسين البيانات والتنظيم، وضبط الإعدادات.</p>
+        <p><strong>2. مشكلة RLHF والمراجع:</strong> RLHF يحسّن اتباع التعليمات والأسلوب وبعض جوانب السلامة، لكنه لا يضمن الحقيقة. والنموذج يولّد الرمز التالي وفق توزيع احتمالي مشروط بالسياق؛ فطلب «5 مراجع» قد ينتج خمسة عناوين تبدو حقيقية لكنها مختلقة. لا توجد آلية تحقق مدمجة تضمن وجود المرجع.</p>
+        <p><strong>3. خطة التحقق:</strong> ربط النظام بمصادر موثوقة (مثل RAG) والسماح بالإجابة «لا أعرف» عند غياب الدليل؛ إلزام النموذج بالاقتباس من المقاطع المسترجعة؛ فحص كل مرجع في قاعدته الأصلية؛ مراجعة بشرية قبل نشر أي عمل؛ اختبار معدل الهلوسة على أسئلة مرجعية؛ تسجيل الأخطاء وتصحيحها؛ والالتزام بالخصوصية وحقوق النشر. والخلاصة: النموذج مساعد للصياغة، والطالب مسؤول عن التحقق.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================
+     تقرير جودة الأسئلة
+     ============================================================ -->
+<section id="audit" class="section-block" aria-labelledby="auditTitle">
+  <p class="section-kicker"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> تدقيق وقياس</p>
+  <h2 id="auditTitle" class="section-title">تقرير جودة الأسئلة</h2>
+  <p class="section-lead">راجعت لجنة التقييم كل سؤال وفق معايير: وضوح الجذع، وإجابة صحيحة واحدة، ومشتتات منطقية، وتجنب الإيحاءات والألفاظ المطلقة غير الضرورية، وخلو السؤال من الغموض، وتوافق الشرح مع الإجابة. النتيجة: اعتماد جميع الأسئلة الـ26 بعد التحرير.</p>
+  <details class="audit" open>
+    <summary>سجل تدقيق الأسئلة (26 سؤالًا) — اضغط للطي أو الفتح</summary>
+    <div class="audit-body">
+      <p>الحالات: <strong>معتمد</strong> = مستوفٍ للمعايير كما هو؛ <strong>معدل</strong> = أُجري تعديل على الصياغة أو المشتتات؛ <strong>مرفوض</strong> = مستبعد من البنك. لا توجد أسئلة مرفوضة في النسخة النهائية.</p>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <caption>جدول تدقيق جودة الأسئلة الـ26</caption>
+          <thead>
+            <tr><th scope="col">رقم</th><th scope="col">النوع</th><th scope="col">الدرس</th><th scope="col">المستوى</th><th scope="col">الإجابة الصحيحة</th><th scope="col">القرار</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Q1</td><td>MCQ</td><td>5-1</td><td>فهم</td><td>ب</td><td class="st">معتمد</td></tr>
+            <tr><td>Q2</td><td>MCQ</td><td>5-1</td><td>تطبيق</td><td>ج</td><td class="st">معتمد</td></tr>
+            <tr><td>Q3</td><td>MCQ</td><td>5-2</td><td>تحليل</td><td>ج</td><td class="st">معتمد</td></tr>
+            <tr><td>Q4</td><td>MCQ</td><td>5-2</td><td>تطبيق</td><td>ب</td><td class="st">معتمد</td></tr>
+            <tr><td>Q5</td><td>MCQ</td><td>5-3</td><td>فهم</td><td>ج</td><td class="st">معتمد</td></tr>
+            <tr><td>Q6</td><td>MCQ</td><td>6-1</td><td>تطبيق</td><td>أ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q7</td><td>MCQ</td><td>6-2</td><td>فهم</td><td>ج</td><td class="st">معتمد</td></tr>
+            <tr><td>Q8</td><td>MCQ</td><td>6-3</td><td>تطبيق</td><td>ب</td><td class="st">معتمد</td></tr>
+            <tr><td>Q9</td><td>MCQ</td><td>7-1</td><td>فهم</td><td>ج</td><td class="st">معتمد</td></tr>
+            <tr><td>Q10</td><td>MCQ</td><td>7-1</td><td>تقويم</td><td>ب</td><td class="st">معتمد</td></tr>
+            <tr><td>Q11</td><td>MCQ</td><td>7-2</td><td>تحليل</td><td>أ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q12</td><td>MCQ</td><td>7-3</td><td>تحليل</td><td>ب</td><td class="st">معتمد</td></tr>
+            <tr><td>Q13</td><td>صح / خطأ</td><td>5-1</td><td>فهم</td><td>خطأ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q14</td><td>صح / خطأ</td><td>5-2</td><td>فهم</td><td>صح</td><td class="st">معتمد</td></tr>
+            <tr><td>Q15</td><td>صح / خطأ</td><td>5-3</td><td>تقويم</td><td>خطأ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q16</td><td>صح / خطأ</td><td>6-1</td><td>فهم</td><td>خطأ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q17</td><td>صح / خطأ</td><td>6-2</td><td>تقويم</td><td>خطأ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q18</td><td>صح / خطأ</td><td>6-3</td><td>تطبيق</td><td>صح</td><td class="st">معتمد</td></tr>
+            <tr><td>Q19</td><td>صح / خطأ</td><td>7-1</td><td>فهم</td><td>خطأ</td><td class="st">معتمد</td></tr>
+            <tr><td>Q20</td><td>صح / خطأ</td><td>7-2</td><td>فهم</td><td>صح</td><td class="st">معتمد</td></tr>
+            <tr><td>Q21</td><td>تفكير عميق</td><td>5-1، 5-2</td><td>تقويم</td><td>إجابة مفتوحة</td><td class="st">معتمد</td></tr>
+            <tr><td>Q22</td><td>تفكير عميق</td><td>5-3</td><td>تقويم</td><td>إجابة مفتوحة</td><td class="st">معتمد</td></tr>
+            <tr><td>Q23</td><td>تفكير عميق</td><td>6-1</td><td>تقويم</td><td>إجابة مفتوحة</td><td class="st">معتمد</td></tr>
+            <tr><td>Q24</td><td>تفكير عميق</td><td>6-2</td><td>تقويم</td><td>إجابة مفتوحة</td><td class="st">معتمد</td></tr>
+            <tr><td>Q25</td><td>تفكير عميق</td><td>7-1، 7-2</td><td>تركيب</td><td>إجابة مفتوحة</td><td class="st">معتمد</td></tr>
+            <tr><td>Q26</td><td>تفكير عميق</td><td>7-2، 7-3</td><td>تقويم</td><td>إجابة مفتوحة</td><td class="st">معتمد</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================
+     المراجع
+     ============================================================ -->
+<section id="refs" class="section-block" aria-labelledby="refsTitle">
+  <p class="section-kicker"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> التوثيق العلمي</p>
+  <h2 id="refsTitle" class="section-title">المراجع والمصادر</h2>
+  <p class="section-lead">اعتمد المحتوى العلمي على كتاب الوزارة الرسمي، مع الاستفادة من صفحة المنهج التعليمية في تنظيم الشرح والأمثلة. أُعيدت صياغة الشرح والأسئلة والرسوم لتقدم في قالب تعليمي واحد، مع الحفاظ على المفاهيم والحدود العلمية كما وردت في المصدر.</p>
+  <ul class="refs">
+    <li><b>المرجع الرسمي:</b> وزارة التربية والتعليم والتعليم الفني، <em>البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي (البكالوريا المصرية)، الجزء الثاني: الفصول <bdi dir="ltr">5–7</bdi></em>، الطبعة الرسمية 2026/2027. <a href="https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part2.pdf" target="_blank" rel="noopener noreferrer">ملف الكتاب الرسمي (PDF)</a>.</li>
+    <li><b>صفحة المنهج:</b> «البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي — الترم الثاني (فصول <bdi dir="ltr">5–7</bdi>)»، مدرسة دوت كوم. <a href="https://madrsah.com/stage-secondary/programming-ai-sec2-term-2/" target="_blank" rel="noopener noreferrer">https://madrsah.com/stage-secondary/programming-ai-sec2-term-2/</a> — آخر تحديث: 24 ديسمبر 2026.</li>
+    <li><b>نطاق المحتوى:</b> الفصل الخامس (صفحات 4–25)، والفصل السادس (صفحات 26–49)، والفصل السابع (صفحات 50–75) من الجزء الثاني، مع مراعاة ترتيب الدروس: 5-1، 5-2، 5-3، 6-1، 6-2، 6-3، 7-1، 7-2، 7-3.</li>
+  </ul>
+</section>
+
+</main>
+
+<!-- ============================================================
+     التذييل
+     ============================================================ -->
+<footer class="wrap site-footer">
+  <h2>البرمجة والذكاء الاصطناعي — الفصول <bdi dir="ltr">5–7</bdi></h2>
+  <p>كتاب إلكتروني أكاديمي تفاعلي للصف الثاني الثانوي، البكالوريا المصرية، الفصل الدراسي الثاني. يجمع الشرح والأمثلة والرسوم التوضيحية وبنك الأسئلة في ملف واحد يعمل دون اتصال بعد تحميل الخطوط، ويهيأ للطباعة على ورق A4.</p>
+  <p><strong>إعداد وتصميم:</strong> المهندس محمد محمود شاهين — خبير البرمجة والذكاء الاصطناعي — إدارة قلين التعليمية.</p>
+  <p dir="rtl"><strong>للتواصل:</strong> <a href="tel:+201029966799" dir="ltr">01029966799</a> · <a href="tel:+201043647668" dir="ltr">01043647668</a> · <a href="tel:+201013077856" dir="ltr">01013077856</a></p>
+  <div class="footer-meta">
+    <span>© 2026/2027 — نسخة تعليمية للاستخدام الصفي والدراسي.</span>
+    <span>للطباعة: اضغط <kbd>Ctrl</kbd> + <kbd>P</kbd> واختر A4.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var themeIcon = document.getElementById('themeIcon');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeKey = 'buffy_ai_book_theme_v1';
+  var reducedMotion = false;
+  try { reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* ---------- 1) النمط النهاري / الليلي ---------- */
+  function applyTheme(theme, persist) {
+    var dark = theme === 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeBtn.setAttribute('aria-label', dark ? 'تفعيل النمط النهاري' : 'تفعيل النمط الليلي');
+    themeBtn.setAttribute('title', dark ? 'تبديل إلى النمط النهاري' : 'تبديل إلى النمط الليلي');
+    themeIcon.setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#0B1020' : '#FDFBF7');
+    if (persist) { try { localStorage.setItem(themeKey, dark ? 'dark' : 'light'); } catch (e) {} }
+  }
+  var initialTheme = 'light';
+  try {
+    var savedTheme = localStorage.getItem(themeKey);
+    if (savedTheme === 'dark' || savedTheme === 'light') initialTheme = savedTheme;
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) initialTheme = 'dark';
+  } catch (e) {}
+  applyTheme(initialTheme, false);
+
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+  try {
+    var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSchemeChange = function (ev) {
+      var saved = null;
+      try { saved = localStorage.getItem(themeKey); } catch (e) {}
+      if (!saved) applyTheme(ev.matches ? 'dark' : 'light', false);
+    };
+    if (mqDark.addEventListener) mqDark.addEventListener('change', onSchemeChange);
+    else if (mqDark.addListener) mqDark.addListener(onSchemeChange);
+  } catch (e) {}
+
+  /* ---------- 2) الفهرس الجانبي ---------- */
+  var body = document.body;
+  var toc = document.getElementById('toc');
+  var tocToggle = document.getElementById('tocToggle');
+  var tocClose = document.getElementById('tocClose');
+  var tocOverlay = document.getElementById('tocOverlay');
+
+  function openToc() {
+    body.classList.add('toc-open');
+    toc.setAttribute('aria-hidden', 'false');
+    tocToggle.setAttribute('aria-expanded', 'true');
+    tocOverlay.hidden = false;
+    window.setTimeout(function () { tocClose.focus(); }, 30);
+  }
+  function closeToc(restoreFocus) {
+    if (!body.classList.contains('toc-open')) return;
+    body.classList.remove('toc-open');
+    toc.setAttribute('aria-hidden', 'true');
+    tocToggle.setAttribute('aria-expanded', 'false');
+    tocOverlay.hidden = true;
+    if (restoreFocus !== false) tocToggle.focus();
+  }
+  tocToggle.addEventListener('click', function () {
+    if (body.classList.contains('toc-open')) closeToc(); else openToc();
+  });
+  tocClose.addEventListener('click', function () { closeToc(); });
+  tocOverlay.addEventListener('click', function () { closeToc(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && body.classList.contains('toc-open')) closeToc();
+  });
+  toc.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Tab') return;
+    var focusables = toc.querySelectorAll('a[href], button:not([disabled])');
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+  });
+  toc.addEventListener('click', function (ev) {
+    var link = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (link) closeToc(false);
+  });
+
+  /* ---------- 3) شريط التقدم وزر العودة للأعلى ---------- */
+  var bar = document.getElementById('progressBar');
+  var backTop = document.getElementById('backTop');
+  var ticking = false;
+  function updateScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
+    if (backTop) {
+      if (doc.scrollTop > 650) backTop.hidden = false; else backTop.hidden = true;
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () { updateScroll(); ticking = false; });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateScroll);
+  updateScroll();
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      var main = document.getElementById('mainContent');
+      if (main) main.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- 4) تعيين القسم الحالي في الفهرس ---------- */
+  var tocLinks = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var linkById = {};
+  tocLinks.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var target = id ? document.getElementById(id) : null;
+    if (target) linkById[id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var activeLink = linkById[entry.target.id];
+        if (!activeLink) return;
+        tocLinks.forEach(function (a) {
+          a.classList.remove('is-active');
+          a.removeAttribute('aria-current');
+        });
+        activeLink.classList.add('is-active');
+        activeLink.setAttribute('aria-current', 'location');
+      });
+    }, { rootMargin: '-18% 0px -72% 0px', threshold: 0 });
+    Object.keys(linkById).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+
+  /* ---------- 5) بنك الأسئلة ---------- */
+  var status = document.getElementById('quizStatus');
+  var objectiveQuizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz[data-type="mcq"], .quiz[data-type="tf"]'));
+  var deepQuizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz[data-type="deep"]'));
+  var answeredEl = document.getElementById('answeredCount');
+  var correctEl = document.getElementById('correctCount');
+  var totalEl = document.getElementById('quizTotal');
+  var resetBtn = document.getElementById('resetQuiz');
+  var answered = 0;
+  var correct = 0;
+  var total = objectiveQuizzes.length;
+
+  if (totalEl) totalEl.textContent = String(total);
+
+  function announce(message) {
+    if (!status) return;
+    status.textContent = '';
+    window.setTimeout(function () { status.textContent = message; }, 40);
+  }
+  function updateScore() {
+    if (answeredEl) answeredEl.textContent = String(answered);
+    if (correctEl) correctEl.textContent = String(correct);
+    if (totalEl) totalEl.textContent = String(total);
+  }
+  updateScore();
+
+  objectiveQuizzes.forEach(function (quiz, index) {
+    var number = index + 1;
+    quiz.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('.option') : null;
+      if (!btn || !quiz.contains(btn) || quiz.classList.contains('is-answered')) return;
+      var correctBtn = quiz.querySelector('.option[data-correct="true"]');
+      if (!correctBtn) return;
+      var isCorrect = btn.getAttribute('data-correct') === 'true';
+      var options = quiz.querySelectorAll('.option');
+      quiz.classList.add('is-answered');
+      Array.prototype.forEach.call(options, function (opt) {
+        opt.disabled = true;
+        opt.setAttribute('aria-disabled', 'true');
+        var mark = opt.querySelector('.opt-mark');
+        if (opt === correctBtn) {
+          opt.classList.add('correct');
+          if (mark) mark.textContent = '✓';
+        } else if (opt === btn) {
+          opt.classList.add('wrong');
+          if (mark) mark.textContent = '✗';
+        } else {
+          opt.classList.add('dim');
+        }
+      });
+      var fb = quiz.querySelector('.quiz-feedback');
+      if (fb) {
+        fb.classList.add(isCorrect ? 'ok' : 'bad');
+        fb.textContent = isCorrect ? '✓ إجابة صحيحة. أحسنت!' : '✗ إجابة خاطئة. الإجابة الصحيحة موضحة باللون الأخضر.';
+      }
+      answered += 1;
+      if (isCorrect) correct += 1;
+      updateScore();
+      var correctText = correctBtn.querySelector('.opt-text') ? correctBtn.querySelector('.opt-text').textContent.trim() : '';
+      announce((isCorrect ? 'إجابة صحيحة على السؤال ' : 'إجابة خاطئة على السؤال ') + number + '. ' + (isCorrect ? '' : 'الإجابة الصحيحة: ' + correctText + '. ') + 'المجموع: ' + correct + ' من ' + total + '.');
+    });
+  });
+
+  deepQuizzes.forEach(function (quiz) {
+    var btn = quiz.querySelector('.answer-toggle');
+    if (!btn) return;
+    var label = btn.querySelector('.toggle-text');
+    btn.addEventListener('click', function () {
+      var open = quiz.classList.toggle('show-answer');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية';
+      var no = quiz.querySelector('.q-no');
+      announce((open ? 'تم عرض الإجابة النموذجية للسؤال ' : 'تم إخفاء الإجابة النموذجية للسؤال ') + (no ? no.textContent : ''));
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      objectiveQuizzes.forEach(function (quiz) {
+        quiz.classList.remove('is-answered');
+        Array.prototype.forEach.call(quiz.querySelectorAll('.option'), function (opt) {
+          opt.disabled = false;
+          opt.removeAttribute('aria-disabled');
+          opt.classList.remove('correct', 'wrong', 'dim');
+          var mark = opt.querySelector('.opt-mark');
+          if (mark) mark.textContent = '';
+        });
+        var fb = quiz.querySelector('.quiz-feedback');
+        if (fb) { fb.className = 'quiz-feedback'; fb.textContent = ''; }
+      });
+      deepQuizzes.forEach(function (quiz) {
+        quiz.classList.remove('show-answer');
+        var btn = quiz.querySelector('.answer-toggle');
+        if (btn) {
+          btn.setAttribute('aria-expanded', 'false');
+          var label = btn.querySelector('.toggle-text');
+          if (label) label.textContent = 'عرض الإجابة النموذجية';
+        }
+      });
+      answered = 0;
+      correct = 0;
+      updateScore();
+      announce('تمت إعادة ضبط بنك الأسئلة. يمكنك المحاولة من جديد.');
+      var quizSection = document.getElementById('quiz');
+      if (quizSection) quizSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+})();
+</script>
+</body>
+</html>

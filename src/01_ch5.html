@@ -1,0 +1,734 @@
+<!-- ============================================================
+     الفصل الخامس: جمع البيانات وتنقيتها
+     ============================================================ -->
+<section id="ch5" class="chapter ch5" aria-labelledby="ch5Title">
+  <header class="chapter-head">
+    <div class="chapter-top">
+      <span class="chapter-index">الفصل الخامس</span>
+      <span class="chapter-part">الجزء الثاني · الفصول <bdi dir="ltr">5–7</bdi></span>
+    </div>
+    <h2 id="ch5Title" class="chapter-title">جمع البيانات وتنقيتها</h2>
+    <p class="chapter-lead">البيانات الجيدة ليست مجرد أرقام كثيرة؛ إنها بيانات مناسبة للسؤال، جُمعت بطريقة عادلة، ونُظّفت وحُوّلت لتصبح صالحة للتحليل. في هذا الفصل نبني الأساس الذي تقوم عليه كل مراحل التحليل اللاحقة.</p>
+    <div class="chapter-q">
+      <svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>
+      <span><strong>السؤال الرئيس للفصل:</strong> كيف نجمع بيانات تمثل المجتمع تمثيلًا عادلًا، وكيف نتعامل مع عيوب البيانات الخام قبل أن نحللها؟</span>
+    </div>
+    <ul class="chapter-tags" aria-label="محتويات الفصل">
+      <li><b>5-1</b> طرق جمع البيانات</li>
+      <li><b>5-2</b> تنظيف البيانات وتحويلها</li>
+      <li><b>5-3</b> البيانات المفتوحة وواجهات API</li>
+    </ul>
+  </header>
+
+  <!-- ===================== الدرس 5-1 ===================== -->
+  <article id="l5-1" class="lesson" aria-labelledby="l5-1-title">
+    <header class="lesson-head">
+      <p class="lesson-kicker"><span class="pill">الدرس 5-1</span> الفصل الخامس · جمع البيانات وتنقيتها</p>
+      <h2 id="l5-1-title">طرق جمع البيانات</h2>
+      <p class="lesson-lead">أي تحليل، مهما كان دقيقًا، يقف في النهاية على البيانات التي جُمعت أولًا. في هذا الدرس نفرّق بين البيانات الأولية والثانوية، ونفهم المجتمع الإحصائي والعينة، ونتعرف على طريقتين أساسيتين للمعاينة، وعلى أنواع التحيز التي تجعل العينة تبدو مقنعة وهي في الحقيقة غير ممثلة.</p>
+      <div class="objectives" role="group" aria-label="أهداف الدرس">
+        <p class="objectives-title"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> أهداف الدرس</p>
+        <ul>
+          <li>تميّز بين البيانات الأولية والثانوية، وتحدد الحالات التي تناسب كلًّا منهما.</li>
+          <li>تشرح المجتمع الإحصائي والعينة، وأسلوبي المعاينة العشوائية البسيطة والطبقية.</li>
+          <li>تحدد أنواع تحيز أخذ العينات، وكيف تقلل آثارها في الاستنتاج.</li>
+        </ul>
+      </div>
+      <ol class="flow" aria-label="خريطة الدرس">
+        <li><b>1</b> تحديد الغرض</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>2</b> جمع البيانات</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>3</b> اختيار العينة</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>4</b> فحص التحيز</li>
+      </ol>
+    </header>
+
+    <figure class="figure" id="svg-r1">
+      <svg viewBox="0 0 960 300" role="img" aria-label="مخطط تدفق من أربع مراحل: المصدر ثم الجمع ثم التنظيف والتحويل ثم التحليل" focusable="false">
+        <title>من المصدر إلى القرار: أربع مراحل لرحلة البيانات</title>
+        <defs>
+          <marker id="arrR1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#0F172A"/>
+          </marker>
+        </defs>
+        <rect width="960" height="300" fill="#F8FAFC"/>
+        <text x="930" y="38" text-anchor="start" font-family="Cairo, Tajawal, sans-serif" font-size="22" font-weight="900" fill="#0F172A">من المصدر إلى القرار: رحلة البيانات</text>
+        <text x="930" y="64" text-anchor="start" font-family="Tajawal, Cairo, sans-serif" font-size="15" fill="#0F172A">كل مرحلة تُهيّئ مادة المرحلة التالية؛ والخطأ في أولها لا يصححه إتقان ما بعدها.</text>
+
+        <!-- المصدر -->
+        <rect x="730" y="96" width="190" height="124" rx="18" fill="#F8FAFC" stroke="#0F766E" stroke-width="3"/>
+        <circle cx="897" cy="116" r="14" fill="#0F766E"/>
+        <text x="897" y="121" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#F8FAFC">1</text>
+        <text x="902" y="160" text-anchor="start" font-family="Cairo, sans-serif" font-size="20" font-weight="900" fill="#0F172A">المصدر</text>
+        <text x="902" y="187" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">استبيان · API</text>
+        <text x="902" y="208" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">بيانات مفتوحة</text>
+
+        <!-- الجمع -->
+        <rect x="500" y="96" width="190" height="124" rx="18" fill="#F8FAFC" stroke="#6D28D9" stroke-width="3"/>
+        <circle cx="667" cy="116" r="14" fill="#6D28D9"/>
+        <text x="667" y="121" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#F8FAFC">2</text>
+        <text x="672" y="160" text-anchor="start" font-family="Cairo, sans-serif" font-size="20" font-weight="900" fill="#0F172A">الجمع</text>
+        <text x="672" y="187" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">أولية أو ثانوية</text>
+        <text x="672" y="208" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">عينة غير متحيزة</text>
+
+        <!-- التنظيف -->
+        <rect x="270" y="96" width="190" height="124" rx="18" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="3"/>
+        <circle cx="437" cy="116" r="14" fill="#1D4ED8"/>
+        <text x="437" y="121" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#F8FAFC">3</text>
+        <text x="442" y="160" text-anchor="start" font-family="Cairo, sans-serif" font-size="20" font-weight="900" fill="#0F172A">التنظيف والتحويل</text>
+        <text x="442" y="187" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">مفقود · شاذ · مكرر</text>
+        <text x="442" y="208" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">توحيد وتحجيم</text>
+
+        <!-- التحليل -->
+        <rect x="40" y="96" width="190" height="124" rx="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+        <circle cx="207" cy="116" r="14" fill="#0F172A"/>
+        <text x="207" y="121" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#F8FAFC">4</text>
+        <text x="212" y="160" text-anchor="start" font-family="Cairo, sans-serif" font-size="20" font-weight="900" fill="#0F172A">التحليل</text>
+        <text x="212" y="187" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">استدلال وانحدار</text>
+        <text x="212" y="208" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">تصور وتواصل</text>
+
+        <!-- الأسهم: من اليمين إلى اليسار -->
+        <line x1="723" y1="158" x2="699" y2="158" stroke="#0F172A" stroke-width="3" marker-end="url(#arrR1)"/>
+        <line x1="493" y1="158" x2="469" y2="158" stroke="#0F172A" stroke-width="3" marker-end="url(#arrR1)"/>
+        <line x1="263" y1="158" x2="239" y2="158" stroke="#0F172A" stroke-width="3" marker-end="url(#arrR1)"/>
+
+        <text x="930" y="264" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">قاعدة عملية: جودة النتيجة النهائية لا تتجاوز جودة البيانات التي دخلت أول المسار.</text>
+      </svg>
+      <figcaption><b>الشكل 5.1</b><span>مخطط تدفق جمع البيانات: من المصدر إلى القرار. لاحظ أن التنظيف والتحويل مرحلة مستقلة بين الجمع والتحليل.</span></figcaption>
+    </figure>
+
+    <h3 id="s5-1-1">1) لماذا يبدأ التحليل الجيد بالجمع؟</h3>
+    <p>يمرّ تحليل البيانات عادةً بمسار واضح: <strong>تحديد الغرض، ثم جمع البيانات، ثم تنظيمها وتحليلها</strong>. والجمع ليس خطوة إدارية هامشية؛ فهو يحدد سقف جودة كل ما يأتي بعده. إذا كانت البيانات لا تناسب السؤال، أو جُمعت بطريقة منحازة، أو كانت جودتها منخفضة، فلن ينقذها تنظيم بارع ولا حساب دقيق.</p>
+    <p>لذلك يبدأ الجمع الجيد بالتخطيط: ما المتغيرات المطلوبة؟ من أين نحصل عليها؟ هل نستطيع الوصول إلى المجتمع كله أم إلى عينة منه؟ وكيف نضمن أن العينة تمثل من نريد تعميم النتائج عليهم؟ هذا التخطيط هو الفرق بين بيانات تُنتج معرفة وبيانات تُنتج ثقة زائفة.</p>
+    <aside class="callout info" aria-label="ملاحظة مهمة">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">فكرة أساسية</p>
+        <p>حسابٌ دقيق على بيانات غير ممثلة يعطي نتيجة خاطئة بثقة كبيرة. جودة التحليل تبدأ من جودة البيانات ومدى مناسبتها للسؤال.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-1-2">2) البيانات الأولية والبيانات الثانوية</h3>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 1</span>
+      <span class="term">البيانات الأولية</span>
+      <p>بيانات يجمعها الباحث أو الفريق <strong>مباشرة</strong> للغرض الحالي للدراسة. أمثلتها: الاستبيانات، والمقابلات، والملاحظات الميدانية، والتجارب. تتطلب وقتًا وجهدًا وتكلفة، لكن يمكن تصميم طريقة جمعها لتناسب السؤال بدقة.</p>
+      <p>كون البيانات أولية لا يعني أنها موثوقة تلقائيًا؛ فجودتها تعتمد على تصميم أداة الجمع، وطريقة اختيار المشاركين، ودقة التنفيذ.</p>
+    </div>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 2</span>
+      <span class="term">البيانات الثانوية</span>
+      <p>بيانات <strong>موجودة مسبقًا</strong>، جمعها باحثون آخرون أو جمعها الباحث نفسه لغرض سابق، ثم يعاد استخدامها في الدراسة الحالية. قد توفر وقتًا وتكلفة كبيرين، لكن يجب فحص طريقة جمعها، وتعريفات متغيراتها، ونقصها، وتحيزاتها، ومدى مناسبتها للسؤال الجديد.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-1: مقارنة البيانات الأولية والثانوية</caption>
+        <thead>
+          <tr><th scope="col">وجه المقارنة</th><th scope="col">البيانات الأولية</th><th scope="col">البيانات الثانوية</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>التعريف</strong></td><td>تُجمع مباشرة للغرض الحالي للدراسة.</td><td>موجودة مسبقًا، وتُعاد استخدامها لغرض جديد.</td></tr>
+          <tr><td><strong>أمثلة</strong></td><td>استبيان من تصميمك، مقابلة، ملاحظة، تجربة صفية.</td><td>إحصاءات حكومية منشورة، تقارير دولية، سجلات مدرسية سابقة.</td></tr>
+          <tr><td><strong>الميزة</strong></td><td>مرونة في التصميم وملاءمة أكبر للسؤال.</td><td>سرعة وتكلفة أقل، وقد تشمل بيانات يصعب جمعها.</td></tr>
+          <tr><td><strong>الحدود</strong></td><td>وقت وجهد وتكلفة، والجودة تعتمد على التصميم والتنفيذ.</td><td>تعريفات وطرق جمع جاهزة قد لا تناسب سؤالك، وقد تحتوي تحيزًا أو نقصًا.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">القاعدة: ليست الأولية «أفضل» دائمًا، ولا الثانوية «أسهل» دائمًا؛ الاختيار يتبع السؤال والموارد ومدى ملاءمة البيانات.</p>
+
+    <aside class="callout warn" aria-label="تنبيه">
+      <svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">تنبيه</p>
+        <p>البيانات الأولية ليست صحيحة تلقائيًا لمجرد أنك جمعتها بنفسك، والبيانات الثانوية ليست غير مناسبة تلقائيًا؛ المعيار هو جودة الإنتاج ومدى الملاءمة للسؤال.</p>
+      </div>
+    </aside>
+
+    <div class="example">
+      <div class="example-head"><span class="badge badge-blue">مثال</span><span class="example-title">أولية أم ثانوية؟</span></div>
+      <p><span class="q-label">الحالة الأولى:</span> طالبة تصمم استبيانًا قصيرًا وتوزعه على زملائها لمعرفة رأيهم في مواعيد الأنشطة. البيانات هنا <strong>أولية</strong>؛ لأنها جُمعت مباشرة للغرض الحالي.</p>
+      <p><span class="q-label">الحالة الثانية:</span> تستعين الطالبة نفسها بسجلات الحضور في الأنشطة خلال الأعوام الماضية. هذه البيانات <strong>ثانوية</strong>؛ لأنها سُجلت لهدف إداري سابق، ثم أُعيد استخدامها لسؤال جديد. قبل استخدامها يجب التحقق من اكتمال السجلات وطريقة تسجيل الحضور.</p>
+    </div>
+
+    <h3 id="s5-1-3">3) المجتمع الإحصائي والعينة</h3>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 3</span>
+      <span class="term">المجتمع الإحصائي</span>
+      <p>هو <strong>جميع</strong> الأفراد أو العناصر التي نريد أن تنطبق عليها نتائج الدراسة. دراسة كل وحدات المجتمع تسمى <strong>حصرًا شاملًا</strong> أو <strong>تعدادًا</strong>؛ وهي دقيقة من حيث التغطية، لكنها قد تكون مكلفة أو مستحيلة عمليًا.</p>
+    </div>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 4</span>
+      <span class="term">العينة</span>
+      <p>هي <strong>جزء</strong> من المجتمع ندرسه ونريد أن يمثّله قدر الإمكان. دراسة عينة مختارة تسمى <strong>مسح عينة</strong>. الهدف ليس تعداد الأفراد، بل الحصول على صورة موثوقة عن المجتمع كله بأقل تكلفة ممكنة.</p>
+    </div>
+    <p><strong>أخذ العينات</strong> هو عملية اختيار العينة من المجتمع. وتختلف موثوقية الاستنتاجات اختلافًا كبيرًا بحسب طريقة هذا الاختيار؛ فالعينة لا تُقاس بحجمها وحده، بل بمدى عدالة تمثيلها للمجتمع.</p>
+    <aside class="callout tip" aria-label="نصيحة">
+      <svg class="ico" aria-hidden="true"><use href="#i-tip"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">نصيحة عملية</p>
+        <p>قبل أن تسأل «كم عدد أفراد العينة؟» اسأل أولًا: «هل كل فئة مهمة في المجتمع ممثلة تمثيلًا عادلًا؟» فعينة كبيرة منحازة تبقى منحازة.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-1-4">4) المعاينة العشوائية البسيطة والمعاينة الطبقية</h3>
+    <p>عندما يتعذر حصر المجتمع كله، نلجأ إلى المعاينة. والمنهجية العلمية تعرف طريقتين أساسيتين، لكل منهما منطقها وحالات استخدامها:</p>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-2: المعاينة العشوائية البسيطة مقابل المعاينة الطبقية</caption>
+        <thead>
+          <tr><th scope="col">وجه المقارنة</th><th scope="col">المعاينة العشوائية البسيطة</th><th scope="col">المعاينة الطبقية</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>الوصف</strong></td><td>اختيار وحدات عشوائيًا من إطار المجتمع، بحيث تكون لكل وحدة فرصة معروفة، ومتساوية في النموذج البسيط.</td><td>تقسيم المجتمع إلى فئات (طبقات) مهمة لسؤال الدراسة، ثم اختيار عينة من كل طبقة وفق تصميم محدد.</td></tr>
+          <tr><td><strong>الخطوة العملية</strong></td><td>احصل على قائمة بجميع الوحدات، ثم اختر منها عشوائيًا.</td><td>حدد الطبقات (مثل الصفوف أو المناطق)، ثم اسحب عينة عشوائية من كل طبقة وبالنسبة المناسبة.</td></tr>
+          <tr><td><strong>الميزة</strong></td><td>سهلة الفهم، وتناسب المجتمع المتجانس نسبيًا.</td><td>تضمن تمثيل الفئات المهمة، وقد تحسّن الدقة إذا اختيرت الطبقات والنسب اختيارًا صحيحًا.</td></tr>
+          <tr><td><strong>الحد الرئيس</strong></td><td>تحتاج إلى إطار معاينة مناسب، وقد تفوتها الفئات الصغيرة.</td><td>تحتاج معرفة مسبقة بالطبقات، وإطارًا لكل طبقة، وتصميمًا سليمًا للنسب.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>لنفترض أن مدرسة تريد معرفة رأي الطلاب في مواعيد الأنشطة. إذا كانت الصفوف الثلاثة تختلف في آرائها اختلافًا واضحًا، فإن المعاينة الطبقية بحسب الصف — مع أخذ نسبة مناسبة من كل صف — تعطي تمثيلًا أفضل من اختيار عشوائي قد يهمل صفًا كاملًا. أما إذا كان المجتمع متجانسًا نسبيًا، فالمعاينة العشوائية البسيطة تكون كافية وأسهل تنفيذًا.</p>
+
+    <figure class="figure" id="svg-r2">
+      <svg viewBox="0 0 960 440" role="img" aria-label="مقارنة بين المعاينة العشوائية البسيطة التي تختار من المجتمع كله والمعاينة الطبقية التي تقسم المجتمع إلى ثلاث طبقات وتختار من كل طبقة" focusable="false">
+        <title>المعاينة العشوائية البسيطة مقابل المعاينة الطبقية</title>
+        <rect width="960" height="440" fill="#F8FAFC"/>
+        <text x="935" y="34" text-anchor="start" font-family="Cairo, sans-serif" font-size="22" font-weight="900" fill="#0F172A">مقارنة طريقتي المعاينة</text>
+        <text x="935" y="58" text-anchor="start" font-family="Tajawal, sans-serif" font-size="15" fill="#0F172A">الاختيار العشوائي من المجتمع كله مقابل الاختيار المنظم داخل طبقات</text>
+
+        <!-- اللوحة اليمنى: عشوائية بسيطة -->
+        <rect x="495" y="78" width="430" height="330" rx="20" fill="#F8FAFC" stroke="#6D28D9" stroke-width="3"/>
+        <text x="900" y="112" text-anchor="start" font-family="Cairo, sans-serif" font-size="20" font-weight="900" fill="#6D28D9">معاينة عشوائية بسيطة</text>
+        <text x="900" y="136" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">اختيار عشوائي من المجتمع كله</text>
+
+        <!-- نقاط المجتمع: 20 نقطة -->
+        <g>
+          <circle cx="560" cy="180" r="8" fill="#6D28D9"/><circle cx="635" cy="180" r="8" fill="#1D4ED8"/><circle cx="710" cy="180" r="8" fill="#0F766E"/><circle cx="785" cy="180" r="8" fill="#6D28D9"/><circle cx="860" cy="180" r="8" fill="#1D4ED8"/>
+          <circle cx="560" cy="225" r="8" fill="#1D4ED8"/><circle cx="635" cy="225" r="8" fill="#0F766E"/><circle cx="710" cy="225" r="8" fill="#6D28D9"/><circle cx="785" cy="225" r="8" fill="#0F766E"/><circle cx="860" cy="225" r="8" fill="#6D28D9"/>
+          <circle cx="560" cy="270" r="8" fill="#0F766E"/><circle cx="635" cy="270" r="8" fill="#6D28D9"/><circle cx="710" cy="270" r="8" fill="#1D4ED8"/><circle cx="785" cy="270" r="8" fill="#6D28D9"/><circle cx="860" cy="270" r="8" fill="#0F766E"/>
+          <circle cx="560" cy="315" r="8" fill="#6D28D9"/><circle cx="635" cy="315" r="8" fill="#0F766E"/><circle cx="710" cy="315" r="8" fill="#1D4ED8"/><circle cx="785" cy="315" r="8" fill="#1D4ED8"/><circle cx="860" cy="315" r="8" fill="#6D28D9"/>
+        </g>
+        <!-- عينة عشوائية: 5 وحدات -->
+        <g fill="none" stroke="#0F172A" stroke-width="3">
+          <circle cx="560" cy="180" r="13"/><circle cx="860" cy="180" r="13"/><circle cx="635" cy="225" r="13"/><circle cx="785" cy="270" r="13"/><circle cx="710" cy="315" r="13"/>
+        </g>
+        <text x="900" y="376" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">العينة: 5 وحدات اختيرت عشوائيًا</text>
+        <text x="520" y="376" text-anchor="end" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">قد لا تظهر كل الفئات</text>
+
+        <!-- اللوحة اليسرى: طبقية -->
+        <rect x="35" y="78" width="430" height="330" rx="20" fill="#F8FAFC" stroke="#0F766E" stroke-width="3"/>
+        <text x="450" y="112" text-anchor="start" font-family="Cairo, sans-serif" font-size="20" font-weight="900" fill="#0F766E">معاينة طبقية</text>
+        <text x="450" y="136" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">تقسيم المجتمع إلى طبقات ثم الاختيار من كل طبقة</text>
+
+        <!-- الطبقة أ -->
+        <rect x="55" y="152" width="290" height="56" rx="12" fill="#F8FAFC" stroke="#6D28D9" stroke-width="3"/>
+        <text x="450" y="172" text-anchor="start" font-family="Cairo, sans-serif" font-size="15" font-weight="900" fill="#6D28D9">طبقة أ</text>
+        <text x="450" y="193" text-anchor="start" font-family="Tajawal, sans-serif" font-size="13" fill="#0F172A">كثافة عالية</text>
+        <g>
+          <circle cx="85" cy="168" r="7" fill="#6D28D9"/><circle cx="140" cy="168" r="7" fill="#6D28D9"/><circle cx="195" cy="168" r="7" fill="#6D28D9"/><circle cx="250" cy="168" r="7" fill="#6D28D9"/><circle cx="305" cy="168" r="7" fill="#6D28D9"/>
+          <circle cx="85" cy="192" r="7" fill="#6D28D9"/><circle cx="140" cy="192" r="7" fill="#6D28D9"/><circle cx="195" cy="192" r="7" fill="#6D28D9"/><circle cx="250" cy="192" r="7" fill="#6D28D9"/><circle cx="305" cy="192" r="7" fill="#6D28D9"/>
+        </g>
+        <g fill="none" stroke="#0F172A" stroke-width="3">
+          <circle cx="85" cy="168" r="12"/><circle cx="250" cy="168" r="12"/><circle cx="140" cy="192" r="12"/>
+        </g>
+
+        <!-- الطبقة ب -->
+        <rect x="55" y="222" width="290" height="56" rx="12" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="3"/>
+        <text x="450" y="242" text-anchor="start" font-family="Cairo, sans-serif" font-size="15" font-weight="900" fill="#1D4ED8">طبقة ب</text>
+        <text x="450" y="263" text-anchor="start" font-family="Tajawal, sans-serif" font-size="13" fill="#0F172A">كثافة متوسطة</text>
+        <g>
+          <circle cx="85" cy="238" r="7" fill="#1D4ED8"/><circle cx="140" cy="238" r="7" fill="#1D4ED8"/><circle cx="195" cy="238" r="7" fill="#1D4ED8"/><circle cx="250" cy="238" r="7" fill="#1D4ED8"/><circle cx="305" cy="238" r="7" fill="#1D4ED8"/>
+          <circle cx="85" cy="262" r="7" fill="#1D4ED8"/><circle cx="140" cy="262" r="7" fill="#1D4ED8"/><circle cx="195" cy="262" r="7" fill="#1D4ED8"/><circle cx="250" cy="262" r="7" fill="#1D4ED8"/><circle cx="305" cy="262" r="7" fill="#1D4ED8"/>
+        </g>
+        <g fill="none" stroke="#0F172A" stroke-width="3">
+          <circle cx="85" cy="238" r="12"/><circle cx="250" cy="238" r="12"/><circle cx="140" cy="262" r="12"/>
+        </g>
+
+        <!-- الطبقة ج -->
+        <rect x="55" y="292" width="290" height="56" rx="12" fill="#F8FAFC" stroke="#0F766E" stroke-width="3"/>
+        <text x="450" y="312" text-anchor="start" font-family="Cairo, sans-serif" font-size="15" font-weight="900" fill="#0F766E">طبقة ج</text>
+        <text x="450" y="333" text-anchor="start" font-family="Tajawal, sans-serif" font-size="13" fill="#0F172A">كثافة منخفضة</text>
+        <g>
+          <circle cx="85" cy="308" r="7" fill="#0F766E"/><circle cx="140" cy="308" r="7" fill="#0F766E"/><circle cx="195" cy="308" r="7" fill="#0F766E"/><circle cx="250" cy="308" r="7" fill="#0F766E"/><circle cx="305" cy="308" r="7" fill="#0F766E"/>
+          <circle cx="85" cy="332" r="7" fill="#0F766E"/><circle cx="140" cy="332" r="7" fill="#0F766E"/><circle cx="195" cy="332" r="7" fill="#0F766E"/><circle cx="250" cy="332" r="7" fill="#0F766E"/><circle cx="305" cy="332" r="7" fill="#0F766E"/>
+        </g>
+        <g fill="none" stroke="#0F172A" stroke-width="3">
+          <circle cx="85" cy="308" r="12"/><circle cx="250" cy="308" r="12"/><circle cx="140" cy="332" r="12"/>
+        </g>
+        <text x="450" y="380" text-anchor="start" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">العينة: 3 وحدات من كل طبقة = 9 وحدات</text>
+        <text x="70" y="380" text-anchor="end" font-family="Tajawal, sans-serif" font-size="14" fill="#0F172A">تمثيل مضمون للطبقات</text>
+      </svg>
+      <figcaption><b>الشكل 5.2</b><span>مقارنة المعاينة العشوائية البسيطة والمعاينة الطبقية. الدوائر المحيطة بالأسود تمثل الوحدات المختارة في العينة.</span></figcaption>
+    </figure>
+
+    <aside class="callout info" aria-label="ملاحظة">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">دقة منهجية</p>
+        <p>الاختيار العشوائي قد يقلل بعض أنواع تحيز الاختيار إذا طُبّق بطريقة سليمة، ويدعم تعميم النتائج — مع مراعاة حجم العينة، وإطار المعاينة، وعدم الاستجابة، وأخطاء القياس. العشوائية وحدها لا تلغي كل الأخطاء.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-1-5">5) تحيز أخذ العينات</h3>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 5</span>
+      <span class="term">تحيز المعاينة</span>
+      <p>انحراف يحدث عندما تجعل طريقة اختيار العينة بعض أفراد المجتمع <strong>أكثر أو أقل احتمالًا</strong> للتمثيل، فتكون النتائج أقل تمثيلًا للمجتمع، وقد يبدو الاستنتاج واثقًا لكنه غير قابل للتعميم.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-3: أنواع شائعة من التحيز في الاستطلاعات</caption>
+        <thead>
+          <tr><th scope="col">النوع</th><th scope="col">الوصف</th><th scope="col">مثال</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>تحيز الاختيار الذاتي</strong></td><td>ينشأ عن استجابة من يرغبون في الاستجابة فقط، أو من تصلهم الدعوة بطريقة غير عادلة.</td><td>استطلاع مفتوح عبر الويب عن خدمة جديدة؛ يستجيب له أصحاب الآراء القوية أو المهتمون فقط.</td></tr>
+          <tr><td><strong>تحيز الاستجابة</strong></td><td>ينشأ عن ميل المستجيبين إلى إعطاء إجابات تبدو مرغوبة اجتماعيًا أو مقبولة، بدلًا من الإجابة الدقيقة.</td><td>سؤال الطلاب عن «وقت الدراسة اليومي»؛ يبالغ بعضهم في الإبلاغ عنه لأنه يبدو مرغوبًا.</td></tr>
+          <tr><td><strong>تحيز الوقت أو الموقع</strong></td><td>ينشأ عن قصر وقت الاستطلاع أو مكانه على فئة معينة، فتستبعد فئات أخرى من فرصة المشاركة.</td><td>استطلاع أمام محطة نقل بعد ظهر أيام الأسبوع؛ يستبعد الموظفين والطلاب وغيرهم.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>من المهم التمييز بين المشكلات: <strong>تحيز المعاينة</strong> يتعلق بمن يدخل العينة، و<strong>تحيز الاستجابة</strong> يتعلق بما يقوله من دخلها (ويُعرض هنا ضمن أنماط التحيز في الاستطلاعات)، أما <strong>أخطاء القياس</strong> فتتعلق بأداة الجمع نفسها وصياغة الأسئلة. ولكل مشكلة علاجها: تحسين إطار المعاينة وطريقة الاختيار وتوقيت الوصول يعالج تحيز المعاينة، بينما تعالج صياغة الأسئلة المحايدة وضمان السرية تحيز الاستجابة وأخطاء القياس.</p>
+    <aside class="callout warn" aria-label="تحذير">
+      <svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">حجم العينة لا يعالج التحيز</p>
+        <p>زيادة حجم العينة تقلل التقلب العشوائي، لكنها لا تصحح انحياز طريقة الاختيار. عينة كبيرة من أعضاء نادٍ معين تبقى عينة منحازة إذا أُريد تعميمها على كل الطلاب.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-1-6">6) مثال محلول: خطة جمع بيانات سليمة</h3>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-blue">مثال محلول</span><span class="example-title">مدرسة تريد معرفة رأي الطلاب في مواعيد الأنشطة</span></div>
+      <p><span class="q-label">المطلوب:</span> اقترح خطة جمع بيانات مناسبة، مع بيان المجتمع والعينة وسبل تجنب التحيز.</p>
+      <div class="solution">
+        <p><span class="q-label">1. تحديد الغرض:</span> معرفة درجة رضا الطلاب عن المواعيد الحالية للأنشطة، وهل يفضلون مواعيد أخرى.</p>
+        <p><span class="q-label">2. نوع البيانات:</span> نجمع بيانات <strong>أولية</strong> باستبيان قصير من تصميم الفريق، بأسئلة واضحة ومحايدة. ويمكن الاستعانة ببيانات <strong>ثانوية</strong> مثل سجلات الحضور في الأعوام السابقة لفهم حجم المشاركة، بعد فحص اكتمالها.</p>
+        <p><span class="q-label">3. المجتمع والعينة:</span> المجتمع هو جميع طلاب المدرسة. نختار عينة عشوائية بسيطة من قائمة الطلاب (إطار المعاينة)، أو عينة طبقية بحسب الصف؛ لأن آراء الصفوف قد تختلف، مع أخذ نسبة مناسبة من كل صف.</p>
+        <p><span class="q-label">4. تجنب التحيز:</span> لا نعتمد على استطلاع إلكتروني مفتوح فقط (تحيز اختيار ذاتي)، ولا نوزع الاستبيان في وقت أو مكان يستبعد فئة (تحيز وقت/موقع)، ونصوغ الأسئلة بطريقة لا تدفع إلى إجابة مرغوبة (تحيز استجابة).</p>
+        <p><span class="q-label">5. قبل التعميم:</span> نراجع حجم العينة ونسبة عدم الاستجابة ونسبة المشاركة من كل صف، ونذكر حدود النتائج بدلًا من تعميمها بثقة مطلقة.</p>
+      </div>
+    </div>
+
+    <h3 id="s5-1-7">7) سؤال على نمط الامتحان</h3>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-outline">تفكير نقدي</span><span class="example-title">لماذا يمكن لعينة متحيزة أن تجعل التحليل عديم القيمة رغم صحة الحسابات؟</span></div>
+      <p><span class="q-label">نموذج الإجابة:</span> لأن التحليل لا يكتفي بوصف العينة، بل يستخدمها لتقدير خصائص المجتمع. إذا اختلفت العينة عن المجتمع في خاصية مرتبطة بالمتغير المدروس، فإن التقديرات ستكون منحازة، والحسابات الصحيحة ستعطي أرقامًا دقيقة حول عينة خاطئة. مثال: استطلاع إلكتروني عن مواعيد الأنشطة يصل إلى الطلاب المهتمين بالأنشطة فقط، فيُظهر تأييدًا مرتفعًا لا يمثل كل الطلاب. حينئذٍ تُبنى قرارات على صورة مشوهة، رغم أن النسب الحسابية سليمة. لذلك تكون العينة غير المتحيزة شرطًا للتعميم الموثوق.</p>
+    </div>
+
+    <div class="mistakes">
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg> أخطاء شائعة</h4>
+      <ul>
+        <li><strong>«البيانات الأولية موثوقة تلقائيًا».</strong> جودتها تعتمد على التصميم والتنفيذ.</li>
+        <li><strong>«البيانات الثانوية جاهزة إذن مناسبة».</strong> يجب فحص التعريفات والنقص والتحيز وطريقة الجمع.</li>
+        <li><strong>«العينة الكبيرة تكفي».</strong> طريقة الاختيار أهم من الحجم؛ فالعينة الكبيرة المنحازة تبقى منحازة.</li>
+        <li><strong>خلط تحيز المعاينة بتحيز الاستجابة.</strong> الأول في من يدخل العينة، والثاني في طبيعة الإجابة.</li>
+        <li><strong>«الاختيار العشوائي يلغي كل الأخطاء».</strong> تبقى هناك مشكلات عدم الاستجابة وأخطاء القياس وإطار المعاينة.</li>
+      </ul>
+    </div>
+
+    <div class="summary">
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> خلاصة الدرس</h4>
+      <ul>
+        <li>تحليل البيانات يبدأ بالغرض، ثم الجمع، ثم التنظيم والتحليل؛ والجمع يحدد جودة ما بعده.</li>
+        <li>البيانات الأولية تُجمع مباشرة للغرض الحالي، والثانوية موجودة مسبقًا وتُعاد استخدامها بعد فحصها.</li>
+        <li>المجتمع الإحصائي هو كل ما نريد تعميم النتائج عليه، والعينة جزء منه ندرسه ليمثله.</li>
+        <li>المعاينة العشوائية البسيطة تختار من المجتمع كله، والطبقية تقسمه إلى فئات ثم تختار من كل فئة.</li>
+        <li>تحيز المعاينة يشمل الاختيار الذاتي، والاستجابة، والوقت/الموقع؛ والتعميم الموثوق يحتاج عينة غير منحازة.</li>
+      </ul>
+    </div>
+
+    <aside class="enrich" aria-label="إثراء للفائقين">
+      <div class="enrich-head"><span class="badge">للفائقين</span><span class="enrich-title">هل يمكن أن تتفوق عينة صغيرة على عينة كبيرة؟</span></div>
+      <p>نعم، إذا كانت العينة الصغيرة مختارة بطريقة عشوائية سليمة من المجتمع، وكانت العينة الكبيرة منحازة. فحجم العينة يقلل <strong>الخطأ العشوائي</strong> (تقلب النتائج من عينة لأخرى)، لكنه لا يقلل <strong>التحيز المنهجي</strong>. تخيل أنك تريد معرفة متوسط طول طلاب مدرسة؛ فلو سألت 1000 عضو في نادٍ لكرة السلة فقد تحصل على متوسط بعيد عن الحقيقة بثقة كبيرة، بينما 60 طالبًا مختارين عشوائيًا من جميع الصفوف يعطون تقديرًا أقل انحيازًا. في العمل الميداني: العشوائية أولًا، ثم زيادة الحجم بقدر الإمكان.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== الدرس 5-2 ===================== -->
+  <article id="l5-2" class="lesson" aria-labelledby="l5-2-title">
+    <header class="lesson-head">
+      <p class="lesson-kicker"><span class="pill">الدرس 5-2</span> الفصل الخامس · جمع البيانات وتنقيتها</p>
+      <h2 id="l5-2-title">تنظيف البيانات وتحويلها</h2>
+      <p class="lesson-lead">البيانات الخام نادرًا ما تكون جاهزة للتحليل: خلية فارغة، وقيمة شاذة، وسجل مكرر، وتاريخ مكتوب بثلاث صيغ، ورقم مخزّن كنص. في هذا الدرس نتعلم كيف نتعامل مع كل مشكلة بقرار مناسب، لا بقاعدة واحدة تنطبق على كل الحالات.</p>
+      <div class="objectives" role="group" aria-label="أهداف الدرس">
+        <p class="objectives-title"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> أهداف الدرس</p>
+        <ul>
+          <li>تشرح لماذا يجب تنظيف البيانات وتحويلها قبل التحليل.</li>
+          <li>تختار استجابة مناسبة للقيم المفقودة، وتحكم على القيم الشاذة والتكرارات بحسب سببها.</li>
+          <li>تميّز بين تحويل النوع وتوحيد الصيغة والتحجيم وإعادة التشكيل.</li>
+        </ul>
+      </div>
+      <ol class="flow" aria-label="خريطة الدرس">
+        <li><b>1</b> الجمع</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>2</b> التنظيف</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>3</b> التحويل</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>4</b> التحليل</li>
+      </ol>
+    </header>
+
+    <h3 id="s5-2-1">1) لماذا ننظّف البيانات ونحوّلها؟</h3>
+    <p>في علوم الحاسب قاعدة شهيرة: <strong>«مدخلات خاطئة — مخرجات خاطئة»</strong>. أي أن الحساب الدقيق على بيانات معيبة لا يعطي إلا إجابة معيبة؛ فقد تكون النتيجة مضللة رغم سلامة الخطوات الرياضية. لذلك تحتاج البيانات المجمعة إلى مرحلتين قبل التحليل:</p>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 1</span>
+      <span class="term">تنظيف البيانات</span>
+      <p>اكتشاف مشكلات البيانات وتصحيحها أو التعامل معها بطريقة مناسبة: القيم المفقودة، والقيم الشاذة، والتكرارات، والأخطاء الواضحة. الهدف ليس «تجميل» البيانات، بل إزالة ما يفسد الاستدلال مع الحفاظ على المعلومات المهمة.</p>
+    </div>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 2</span>
+      <span class="term">تحويل البيانات</span>
+      <p>تعديل الصيغ أو البنية أو المقياس لتناسب السؤال وطريقة التحليل: تحويل النوع، وتوحيد الصيغة، والتحجيم أو التوحيد القياسي، وإعادة التشكيل. التحويل الجيد يجعل البيانات قابلة للمقارنة والحساب من دون أن يغيّر معناها.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compact">
+        <caption>جدول 5-4: مسار البيانات من الجمع إلى التحليل</caption>
+        <thead>
+          <tr><th scope="col">المرحلة</th><th scope="col">ما يحدث فيها</th><th scope="col">أمثلة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. الجمع</strong></td><td>الحصول على البيانات من مصادرها.</td><td>استبيان، بيانات مفتوحة، واجهة API.</td></tr>
+          <tr><td><strong>2. التنظيف</strong></td><td>معالجة المفقود والشاذ والمكرر والأخطاء.</td><td>حذف، تعويض، وضع علامة، تصحيح إدخال.</td></tr>
+          <tr><td><strong>3. التحويل</strong></td><td>توحيد الصيغ وضبط المقاييس وإعادة التشكيل.</td><td>نص إلى رقم، تحجيم، جدول محوري.</td></tr>
+          <tr><td><strong>4. التحليل</strong></td><td>وصف واستدلال وتصوير وتعلم آلي.</td><td>متوسطات، اختبار فرضيات، انحدار، رسوم.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="callout danger" aria-label="تحذير مهم">
+      <svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">مدخلات خاطئة — مخرجات خاطئة</p>
+        <p>لا توجد سلسلة إصلاح واحدة تناسب كل البيانات. القرار يعتمد على نوع المشكلة، وسببها، ومقدارها، وسؤال التحليل. وأي معالجة تغيّر البيانات يجب أن تُفحص آثارها في النتائج.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-2-2">2) القيم المفقودة</h3>
+    <p><strong>القيمة المفقودة</strong> هي قيمة غائبة عن خلية أو متغير أو سجل كامل. قد تنتج عن عدم إجابة، أو خطأ إدخال، أو فقد ملف، أو تعذّر القياس. وهي ليست مشكلة واحدة: فقدان قيمة واحدة يختلف عن فقدان 40% من عمود، وفقدان عشوائي يختلف عن فقدان مرتبط بفئة معينة.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-5: استجابات القيم المفقودة</caption>
+        <thead>
+          <tr><th scope="col">الاستجابة</th><th scope="col">الوصف</th><th scope="col">متى تُطبَّق؟</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>الحذف</strong></td><td>إزالة السجل أو المتغير المفقود إذا كان ذلك مناسبًا.</td><td>عندما يكون الفقد قليلًا، ولا يفقد الحذف معلومات مهمة، ولا يسبب تحيزًا في النتائج.</td></tr>
+          <tr><td><strong>التعويض</strong></td><td>تقدير قيمة بديلة بطريقة مناسبة، مثل الوسيط أو المتوسط أو نماذج أكثر تقدمًا.</td><td>بعد فهم سبب الفقد ونمطه وطريقة التحليل، مع فحص أثر التعويض في التوزيع والنتائج.</td></tr>
+          <tr><td><strong>وضع علامة</strong></td><td>إنشاء مؤشر يوضح أن القيمة كانت مفقودة، أو استخدام فئة مناسبة إذا كان الغياب نفسه يحمل معنى.</td><td>عندما يكون للغياب دلالة، مثل رفض الإجابة أو عدم إجراء القياس؛ فقد يكون «الرفض» نفسه معلومة.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="callout warn" aria-label="تنبيه">
+      <svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">انتبه إلى التعويض بالمتوسط</p>
+        <p>التعويض البسيط بالمتوسط قد يغيّر توزيع البيانات ويقلل التباين، خصوصًا إذا كان الفقد كبيرًا. فتظهر النتائج أكثر دقة مما هي عليه في الواقع. اختر الطريقة بعد فهم سبب الفقد، وافحص أثرها بدلًا من تطبيقها تلقائيًا.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-2-3">3) القيم الشاذة والتكرارات</h3>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 3</span>
+      <span class="term">القيمة الشاذة</span>
+      <p>قيمة <strong>بعيدة</strong> عن معظم القيم في البيانات. لكنها ليست خطأً بالضرورة: قد تكون خطأ إدخال أو قياس، وقد تكون قيمة حقيقية نادرة. لذلك نبدأ بتحديد السبب قبل اتخاذ قرار الحذف أو التعديل.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-6: كيف نتعامل مع القيم الشاذة والتكرارات؟</caption>
+        <thead>
+          <tr><th scope="col">الحالة</th><th scope="col">التفسير المحتمل</th><th scope="col">القرار المناسب</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>عمر أحد المشاركين = 210 سنة</td><td>خطأ إدخال أو خطأ في وحدة القياس.</td><td>التحقق من المصدر، ثم التصحيح إن أمكن أو معاملة القيمة كمفقودة.</td></tr>
+          <tr><td>مبيعات يوم واحد أكبر بكثير من بقية الأيام</td><td>قد تكون حقيقية بسبب عرض أو مناسبة، وقد تكون خطأ.</td><td>التحقق من سجلات المتجر؛ إن كانت حقيقية تُبقى ويُذكر سببها في التحليل.</td></tr>
+          <tr><td>سجلان متطابقان تمامًا في كل الحقول</td><td>قد يكون تكرارًا غير مقصود بسبب النقر المزدوج أو دمج ملفين.</td><td>لا يُحذف إلا بعد التأكد من أنه لنفس الملاحظة؛ عندئذٍ يُحذف سجل واحد.</td></tr>
+          <tr><td>عمليتا شراء لنفس العميل والمبلغ في يومين مختلفين</td><td>قد تكونان عمليتين حقيقيتين منفصلتين.</td><td>تبقى السجلات كما هي؛ التشابه الظاهري لا يكفي للحذف.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="callout danger" aria-label="تحذير">
+      <svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">قاعدتان ذهبيتان</p>
+        <p>لا تحذف قيمة شاذة لمجرد أنها بعيدة عن الباقي؛ فقد تكون أهم حالة في البيانات. ولا تحذف سجلًا مكررًا ظاهريًا قبل التأكد من أنه تكرار غير مقصود لنفس الحدث.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-2-4">4) تحويل نوع البيانات وتوحيد الصيغ</h3>
+    <p>يجب التمييز بين <strong>تغيير نوع البيانات</strong> (مثل تحويل نص رقمي إلى رقم حقيقي) و<strong>توحيد الصيغة أو الترميز</strong> (مثل توحيد كتابة التاريخ أو القيم الفئوية). كلاهما ضروري، لكنهما ليسا الشيء نفسه.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-7: أمثلة على تحويل النوع وتوحيد الصيغة</caption>
+        <thead>
+          <tr><th scope="col">نوع التحويل</th><th scope="col">الوصف</th><th scope="col">مثال</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>من نص إلى رقم</strong></td><td>تحويل الأرقام المخزنة كنصوص إلى قيم رقمية تُستخدم في الحساب.</td><td><code>"123"</code> ← <code>123</code></td></tr>
+          <tr><td><strong>توحيد صيغة التاريخ</strong></td><td>مواءمة التواريخ ذات الصيغ المختلفة في صيغة واحدة، مثل ISO.</td><td><code>"2026/4/1"</code> و<code>"01 Apr 2026"</code> ← <code>2026-04-01</code></td></tr>
+          <tr><td><strong>توحيد طريقة الكتابة</strong></td><td>دمج القيم التي تحمل المعنى نفسه في صيغة واحدة.</td><td><code>"M"</code> و<code>"ذكر"</code> ← <code>"ذكر"</code>، و<code>"F"</code> و<code>"أنثى"</code> ← <code>"أنثى"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>إذا بقيت الصيغ مختلفة، فقد يعامل البرنامج القيم المتشابهة على أنها مختلفة؛ فتصبح «القاهرة» و«القاهره» فئتين منفصلتين. وإذا بقيت الأرقام نصوصًا، فقد تفشل العمليات الحسابية أو تُجرى معاملة نصية غير مقصودة.</p>
+
+    <h3 id="s5-2-5">5) التحجيم والتوحيد القياسي</h3>
+    <p>في بعض الخوارزميات الحساسة للمقياس، قد يكون للمتغير ذي النطاق الأكبر تأثير أكبر لمجرد أن أرقامه أكبر؛ مثل مقارنة طول بالسنتيمتر مع وزن بالكيلوغرام. عندئذٍ نستخدم طريقة تحجيم مناسبة:</p>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-8: طريقتان لضبط المقياس</caption>
+        <thead>
+          <tr><th scope="col">الطريقة</th><th scope="col">الوصف</th><th scope="col">الغرض</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>تحجيم Min–Max</strong></td><td>تحويل البيانات إلى نطاق من 0 إلى 1 وفق الحد الأدنى والحد الأعلى.</td><td>وضع المتغيرات في نطاقات متقاربة عندما تحتاج الخوارزمية إلى ذلك.</td></tr>
+          <tr><td><strong>التوحيد القياسي (Z-score)</strong></td><td>تحويل البيانات إلى صيغة متوسطها 0 وانحرافها المعياري 1.</td><td>التعبير عن بُعد القيمة عن المتوسط بوحدات من الانحراف المعياري.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula" dir="ltr" role="math" aria-label="معادلة تحجيم Min-Max">
+      x′ = (x − min) / (max − min)
+      <span class="ar">تحجيم Min–Max: أصغر قيمة تصبح 0، وأكبر قيمة تصبح 1</span>
+    </div>
+    <div class="formula" dir="ltr" role="math" aria-label="معادلة التوحيد القياسي">
+      z = (x − x̄) / s
+      <span class="ar">التوحيد القياسي: طرح المتوسط ثم القسمة على الانحراف المعياري</span>
+    </div>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-blue">مثال عددي</span><span class="example-title">تحجيم أطوال ثلاثة طلاب</span></div>
+      <p>لنفترض أن أطوال ثلاثة طلاب هي: 160، 170، 180 سم. في تحجيم Min–Max: الحد الأدنى 160 والحد الأعلى 180، والمدى 20. إذن:</p>
+      <ul>
+        <li>160 ← (160 − 160) ÷ 20 = <strong>0</strong></li>
+        <li>170 ← (170 − 160) ÷ 20 = <strong>0.5</strong></li>
+        <li>180 ← (180 − 160) ÷ 20 = <strong>1</strong></li>
+      </ul>
+      <p>أما في التوحيد القياسي: المتوسط = 170 سم. فإذا كان الانحراف المعياري 10 سم، فإن القيم المعيارية هي: <strong>−1، 0، +1</strong>. أي أن الطالب الأول يبعد انحرافًا معياريًا واحدًا تحت المتوسط، والثالث يبعد انحرافًا واحدًا فوقه. التفسير يعتمد دائمًا على شكل التوزيع.</p>
+    </div>
+    <aside class="callout info" aria-label="ملاحظة">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">التحجيم ليس مطلوبًا دائمًا</p>
+        <p>هناك تحليلات لا تتأثر بالمقياس، مثل حساب المتوسط أو النسبة. التحجيم يُستخدم عندما تكون الخوارزمية حساسة للمقياس أو عندما نقارن متغيرات بوحدات مختلفة. المهم أن يكون الاختيار وفق الغرض.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-2-6">6) إعادة التشكيل حسب الغرض</h3>
+    <p><strong>إعادة تشكيل البيانات</strong> تعني تغيير بنية الجدول أو دمج الجداول أو تلخيصها بما يناسب السؤال. وأهم عملياتها ثلاث:</p>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-9: عمليات إعادة التشكيل</caption>
+        <thead>
+          <tr><th scope="col">العملية</th><th scope="col">الوصف</th><th scope="col">مثال</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>التحويل المحوري (Pivot)</strong></td><td>تحويل البيانات بين شكل طويل وشكل عريض وفق صفوف وأعمدة محددة.</td><td>بيانات التاريخ والمنتج والمبيعات مرتبة عموديًا ← جدول «التاريخ × المنتج».</td></tr>
+          <tr><td><strong>الربط (Join)</strong></td><td>دمج بيانات من جدولين أو أكثر باستخدام مفتاح مشترك أو شرط مطابق.</td><td>ربط سجل الطالب بورقة الدرجات عبر «رقم الطالب».</td></tr>
+          <tr><td><strong>التجميع (Aggregation)</strong></td><td>حساب المجاميع أو المتوسطات أو غيرها لكل مجموعة، ثم تلخيصها.</td><td>حساب الإجمالي الشهري من المبيعات اليومية.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>اختيار العملية يتبع الغرض: إذا أردت اتجاه المبيعات الشهرية، فاجمع المبيعات اليومية حسب الشهر. وإذا أردت مقارنة المنتجات في كل شهر، فاستخدم الجدول المحوري. حدّد الغرض أولًا، ثم خطط لإعادة التشكيل.</p>
+
+    <h3 id="s5-2-7">7) مثال محلول: قرارات تنظيف وتحويل</h3>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-blue">مثال محلول</span><span class="example-title">جدول استبيان «فوضوي» من 50 مشاركًا</span></div>
+      <p>وصل جدول الاستبيان بالملاحظات الآتية. اختر المعالجة المناسبة مع بيان السبب:</p>
+      <div class="table-wrap">
+        <table>
+          <caption>جدول: قرارات تنظيف وتحويل جدول استبيان من 50 مشاركًا</caption>
+          <thead>
+            <tr><th scope="col">المشكلة</th><th scope="col">المعالجة المقترحة</th><th scope="col">السبب</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>خليتان فارغتان في عمود «المدينة» (من 50)</td><td>حذف السجلين أو وضع علامة «غير معروف» إن كان الغياب نفسه ذا معنى.</td><td>الفقد قليل، ولا يبدو مرتبطًا بمتغير الدراسة؛ لكن الحذف لا يكون تلقائيًا إن كان فقد المدينة مهمًا.</td></tr>
+            <tr><td>قيمة العمر = 210</td><td>التحقق من المصدر؛ تصحيحها أو معاملتها كمفقودة.</td><td>قيمة غير واقعية تشير إلى خطأ إدخال أو قياس.</td></tr>
+            <tr><td>سجل مكرر حرفيًا بسبب النقر المزدوج</td><td>حذف نسخة واحدة بعد التأكد.</td><td>تكرار غير مقصود لنفس الملاحظة.</td></tr>
+            <tr><td>تواريخ: <code>2026/4/1</code>، <code>01 Apr 2026</code>، <code>2026-04-01</code></td><td>توحيدها إلى <code>2026-04-01</code>.</td><td>توحيد الصيغة، وليس تغيير نوع البيانات.</td></tr>
+            <tr><td>المبيعات مخزنة كنص <code>"1500"</code></td><td>تحويلها إلى العدد <code>1500</code>.</td><td>تحويل النوع لتصبح صالحة للحساب.</td></tr>
+            <tr><td>مبيعات يومية لمنتجات متعددة</td><td>تجميع شهري أو جدول محوري «شهر × منتج».</td><td>إعادة تشكيل حسب غرض التحليل.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="s5-2-8">8) سؤال على نمط الامتحان</h3>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-outline">تفكير نقدي</span><span class="example-title">اشرح بمفهوم «مدخلات خاطئة — مخرجات خاطئة» لماذا يهم تحضير البيانات بقدر أهمية التحليل نفسه.</span></div>
+      <p><span class="q-label">نموذج الإجابة:</span> لأن أي حساب أو نموذج يعمل على البيانات التي أُدخلت إليه؛ فإن كانت المدخلات معيبة كانت النتيجة مضللة حتى لو كانت خطوات الحساب صحيحة. فمثلًا: تعويض قيم مفقودة كثيرة بالمتوسط يقلل التباين ويزحزح التوزيع، فيخرج المتوسط أو الانحدار رقمًا يبدو واثقًا لكنه غير ممثل. ورقم مبيعات مخزّن كنص قد يجعل الحساب يفشل أو يتجاهل القيمة. وتاريخ مكتوب بصيغ مختلفة قد يُعامل كفئات منفصلة. لذلك فإن التنظيف والتحويل — معالجة المفقود، والحكم على الشاذ، وإزالة التكرار الحقيقي، وتوحيد الأنواع والصيغ، وضبط المقياس، وإعادة التشكيل — خطوات تحدد جودة كل تحليل لاحق، ولا يصح تأجيلها أو تطبيقها بلا تفكير.</p>
+    </div>
+
+    <div class="mistakes">
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg> أخطاء شائعة</h4>
+      <ul>
+        <li><strong>حذف كل قيمة شاذة.</strong> بعض القيم الشاذة قيم حقيقية نادرة وذات دلالة.</li>
+        <li><strong>التعويض دائمًا بالمتوسط.</strong> يغيّر التوزيع ويقلل التباين، خصوصًا مع الفقد الكبير.</li>
+        <li><strong>حذف كل سجل مكرر ظاهريًا.</strong> قد يمثل حدثًا حقيقيًا منفصلًا.</li>
+        <li><strong>خلط تغيير النوع بتوحيد الصيغة.</strong> «نص إلى رقم» يختلف عن «توحيد كتابة التاريخ».</li>
+        <li><strong>«التحجيم مطلوب دائمًا».</strong> مطلوب في الخوارزميات الحساسة للمقياس، وليس في كل تحليل.</li>
+      </ul>
+    </div>
+
+    <div class="summary">
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> خلاصة الدرس</h4>
+      <ul>
+        <li>نظّف البيانات ثم حوّلها قبل التحليل؛ فالجودة تبدأ من هذه المرحلة.</li>
+        <li>المفقود: حذف، أو تعويض، أو وضع علامة — بحسب المقدار والسبب والمعنى.</li>
+        <li>الشاذ: افحص السبب؛ فإن كان خطأً صحّحه، وإن كان حقيقيًا فلا تحذفه تلقائيًا.</li>
+        <li>التكرار: لا يُحذف إلا بعد التأكد من أنه غير مقصود لنفس الملاحظة.</li>
+        <li>حوّل الأنواع ووحّد الصيغ، وطبّق Min–Max أو التوحيد القياسي عند الحاجة، وأعد التشكيل (محوري، ربط، تجميع) وفق الغرض.</li>
+      </ul>
+    </div>
+
+    <aside class="enrich" aria-label="إثراء للفائقين">
+      <div class="enrich-head"><span class="badge">للفائقين</span><span class="enrich-title">لماذا يقلل التعويض بالمتوسط التباين؟</span></div>
+      <p>تخيل أن لديك درجات: 10، 12، 14، 16، وقيمة مفقودة. متوسط القيم الأربع المعروفة = 13. إذا عوّضت القيمة المفقودة بالمتوسط 13، فإن هذه القيمة الجديدة لا تبعد عن المتوسط الجديد شيئًا؛ أي إنها تضيف مشاهدة «متوسطة تمامًا» وتخفض متوسط مربعات الانحرافات. النتيجة: انحراف معياري أصغر، وفترة ثقة أضيق، وشعور زائف بدقة أعلى. والأخطر أن التعويض بالمتوسط قد يضعف العلاقة بين المتغيرات لأن القيم المعوضة متشابهة ولا تحمل تباينًا حقيقيًا. لذلك يُفضَّل في البيانات الكثيرة الفقد استخدام طرق تعويض متعددة أو نموذجية، مع الإفصاح عن نسبة الفقد وطريقة المعالجة.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== الدرس 5-3 ===================== -->
+  <article id="l5-3" class="lesson" aria-labelledby="l5-3-title">
+    <header class="lesson-head">
+      <p class="lesson-kicker"><span class="pill">الدرس 5-3</span> الفصل الخامس · جمع البيانات وتنقيتها</p>
+      <h2 id="l5-3-title">البيانات المفتوحة وواجهات برمجة التطبيقات</h2>
+      <p class="lesson-lead">هناك كم هائل من البيانات الجاهزة على الإنترنت يمكن أن يبدأ به مشروعك، لكن «مفتوحة» لا تعني «بلا شروط». في هذا الدرس نتعلم من أين نجلب البيانات الموثوقة، وكيف نجلبها برمجيًا عبر واجهات API، وما الالتزامات التي تبقى علينا بعد ذلك.</p>
+      <div class="objectives" role="group" aria-label="أهداف الدرس">
+        <p class="objectives-title"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> أهداف الدرس</p>
+        <ul>
+          <li>تشرح مفهوم البيانات المفتوحة، والأمور الأربعة التي يجب التحقق منها قبل الاستخدام.</li>
+          <li>تذكر مصادر البيانات المفتوحة الرئيسية، وتفرّق بين استخداماتها.</li>
+          <li>تشرح تسلسل الجلب عبر API، ودور JSON، وشروط الاستخدام والإسناد.</li>
+        </ul>
+      </div>
+      <ol class="flow" aria-label="خريطة الدرس">
+        <li><b>1</b> اختر المصدر</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>2</b> تحقق من الترخيص</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>3</b> اطلب البيانات عبر API</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>4</b> اقرأ الاستجابة</li><li class="flow-arrow" aria-hidden="true">←</li>
+        <li><b>5</b> استخدم وأسند</li>
+      </ol>
+    </header>
+
+    <h3 id="s5-3-1">1) البيانات المفتوحة ليست بلا قواعد</h3>
+    <p><strong>البيانات المفتوحة</strong> بيانات متاحة للعموم، ويمكن الوصول إليها واستخدامها وإعادة استخدامها وفق ترخيص أو شروط استخدام تحددها الجهة المصدرة. وقد تنشرها الجهات الحكومية والمنظمات الدولية والباحثون والشركات، لكن جودتها وتعريفاتها وتراخيصها تختلف من مجموعة إلى أخرى.</p>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 1</span>
+      <span class="term">قائمة التحقق الأربعية</span>
+      <p>قبل استخدام أي مجموعة بيانات مفتوحة، تحقق من: <strong>(1) المصدر وجودته</strong>، و<strong>(2) طريقة الوصول</strong>، و<strong>(3) الترخيص أو شروط الاستخدام</strong>، و<strong>(4) مدى مناسبة البيانات لسؤال التحليل</strong>. هذه الخطوات تساعد على الاستخدام المسؤول، لكن جودة النتيجة تعتمد أيضًا على جودة البيانات والمنهج.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-10: ما الذي نفحصه في كل مجموعة بيانات؟</caption>
+        <thead>
+          <tr><th scope="col">الجانب</th><th scope="col">أسئلة يجب أن تطرحها</th><th scope="col">لماذا يهم؟</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>المصدر والجودة</strong></td><td>من الجهة الناشرة؟ ما تاريخ التحديث؟ كيف جُمعت البيانات؟ هل التعريفات موثقة؟</td><td>الجودة والمنهج يحددان ما يمكن أن تستنتجه من الأرقام.</td></tr>
+          <tr><td><strong>طريقة الوصول</strong></td><td>هل تُنزَّل مباشرة؟ هل تُجلب عبر API؟ هل هناك حدود للطلبات؟</td><td>تؤثر في إمكانية التكرار والتحديث والتعامل مع الأخطاء.</td></tr>
+          <tr><td><strong>الترخيص</strong></td><td>ما المسموح به في الاستخدام وإعادة النشر؟ هل الإسناد مطلوب؟</td><td>استخدام البيانات خارج نطاق الترخيص مخالف، حتى لو كانت متاحة مجانًا.</td></tr>
+          <tr><td><strong>الملاءمة للسؤال</strong></td><td>هل المؤشر يقيس ما أريده فعلًا؟ هل الفترة الزمنية والتغطية مناسبتان؟</td><td>مجموعة بيانات جيدة قد لا تجيب عن سؤالك إن اختلف التعريف أو النطاق.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="s5-3-2">2) مصادر بيانات مفتوحة رئيسية</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-11: ثلاثة مصادر شائعة واستخداماتها</caption>
+        <thead>
+          <tr><th scope="col">المصدر</th><th scope="col">الوصف</th><th scope="col">الاستخدامات الرئيسية</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>World Bank Open Data</strong></td><td>إحصاءات عن الاقتصاد والسكان والتعليم والصحة لدول مختلفة.</td><td>المقارنات الدولية، بشرط مناسبة التعريفات والفترات الزمنية للسؤال.</td></tr>
+          <tr><td><strong>UN Data</strong></td><td>إحصاءات دولية تنشرها الأمم المتحدة والوكالات التابعة لها.</td><td>موضوعات دولية متعددة، مع التحقق من مصدر كل مؤشر وتعريفه.</td></tr>
+          <tr><td><strong>Kaggle</strong></td><td>منصة تُنظَّم عليها مسابقات لتحليل البيانات، وتُتاح فيها مجموعات بيانات للعامة.</td><td>بيانات لدراسة وبحوث التعلم الآلي، مع تقييم مصدر كل مجموعة وترخيصها.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>طرق الوصول تختلف: تنزيل مباشر لملف، أو جلب عبر API، أو أدوات يوفرها المصدر. والمهم أن تختار المصدر الذي يناسب سؤالك، ثم تفحص الجهة الناشرة وتاريخ التحديث وطريقة الجمع والترخيص.</p>
+    <aside class="callout info" aria-label="ملاحظة">
+      <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">حاذر المقارنات غير العادلة</p>
+        <p>عند مقارنة دول أو فئات، تأكد من أن تعريف المؤشر والفترة الزمنية متسقان. فقد يحمل المؤشر نفسه تعريفات مختلفة بين مصادر مختلفة.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-3-3">3) الوصول إلى البيانات عبر واجهات برمجة التطبيقات (API)</h3>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 2</span>
+      <span class="term">واجهة برمجة التطبيقات (API)</span>
+      <p>مجموعة قواعد تتيح لبرنامج أن يطلب بيانات أو وظائف من برنامج أو خدمة أخرى. فيمكن للبرنامج أن يرسل الطلب مباشرة إلى الـAPI بدلًا من تنفيذ خطوات يدوية في صفحة ويب. وهذا يساعد على تكرار الطلبات ومعالجة النتائج آليًا ضمن حدود الخدمة.</p>
+    </div>
+    <div class="concept">
+      <span class="concept-tag">مفهوم 3</span>
+      <span class="term">نقطة النهاية (Endpoint)</span>
+      <p>عنوان أو مسار محدد في الـAPI يستقبل نوعًا معينًا من الطلبات. فعندما يريد برنامجك الحصول على مؤشر تعليمي لدولة معينة، يرسل طلبًا إلى نقطة النهاية المناسبة، ويحدد فيها المعاملات المطلوبة مثل الدولة والسنة.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>جدول 5-12: تسلسل جلب البيانات عبر API</caption>
+        <thead>
+          <tr><th scope="col">الخطوة</th><th scope="col">من يقوم بها؟</th><th scope="col">ما يحدث؟</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. الطلب</strong></td><td>العميل (برنامجك)</td><td>يرسل طلبًا إلى نقطة النهاية، وقد يتضمن معاملات وربما مفتاح وصول.</td></tr>
+          <tr><td><strong>2. المعالجة والاستجابة</strong></td><td>الخادم</td><td>يعالج الطلب، ثم يعيد استجابة قد تحتوي بيانات أو رسالة خطأ، بصيغة تحددها الخدمة.</td></tr>
+          <tr><td><strong>3. الاستخدام</strong></td><td>برنامجك</td><td>يقرأ الاستجابة، ثم يستخدم البيانات أو يتعامل مع الخطأ بحسب الحالة.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>JSON (JavaScript Object Notation)</strong> صيغة نصية شائعة لتمثيل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم مختلفة، مثل الاسم/القيمة. تدعمها لغات وأدوات كثيرة، لكنها ليست الصيغة الوحيدة التي قد تستخدمها الـAPI.</p>
+    <pre role="group" aria-label="مثال توضيحي على بنية JSON"><code>{
+  "country": "EGY",
+  "indicator": "مؤشر تعليمي توضيحي",
+  "years": [
+    { "year": 2022, "value": 78.4 },
+    { "year": 2023, "value": 80.1 }
+  ]
+}</code></pre>
+    <p class="table-note">المثال أعلاه توضيحي لبنية JSON فقط، وليس بيانات حقيقية من أي مصدر.</p>
+    <aside class="callout warn" aria-label="تنبيه">
+      <svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg>
+      <div class="callout-body">
+        <p class="callout-title">API لا يلغي شروط الاستخدام</p>
+        <p>الوصول عبر API لا يعني أن البيانات أصبحت حرة بلا قيود. اتبع حدود الطلبات وسياسات الحفظ والنشر، وتحقق من نطاق إعادة الاستخدام المسموح به.</p>
+      </div>
+    </aside>
+
+    <h3 id="s5-3-4">4) الإشارة إلى المصدر وأخلاقيات الاستخدام</h3>
+    <p>للبيانات المفتوحة ترخيص أو شروط استخدام تحدد المسموح به عند الوصول وإعادة الاستخدام وإعادة التوزيع؛ لذلك اقرأ شروط المجموعة قبل استخدامها. استخدم البيانات وفق الترخيص، وانسبها إلى مصدرها بالطريقة المطلوبة. وقد يتضمن الإسناد: الجهة الناشرة، واسم مجموعة البيانات، والإصدار أو تاريخ التحديث أو الوصول، ورابط المصدر، وفق متطلبات الجهة ومعيار الاستشهاد.</p>
+    <p>لكن <strong>ذكر المصدر وحده لا يثبت موثوقية البيانات</strong>؛ فهو يساعد الآخرين على العثور عليها وتقييمها ومراجعة التحليل، لكن جودة البيانات والمنهج لا تزال تحتاج تقييمًا مستقلًا.</p>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-blue">مثال</span><span class="example-title">تقرير عن التعليم في عدة دول</span></div>
+      <p><span class="q-label">المسار المهني:</span> أحدد المؤشر المطلوب وتعريفه والفترة، ثم أختار مصدرًا مناسبًا مثل World Bank Open Data أو UN Data وأتأكد من اتساق التعريفات بين الدول. أجلب البيانات عبر API: أرسل طلبًا إلى نقطة النهاية، وأقرأ استجابة JSON، وأتعامل مع الأخطاء مثل تجاوز حدود الطلبات. بعد الجلب أتحقق من تاريخ التحديث وطريقة الجمع، وأنظف البيانات (مفقودة، تكرارات، توحيد تعريفات)، ثم أذكر المصدر بالإسناد المطلوب. وأوضح في التقرير أن جودة الأرقام تعتمد على المصدر والمنهج، وأن الإسناد لا يغني عن تقييم الجودة.</p>
+    </div>
+
+    <h3 id="s5-3-5">5) سؤال على نمط الامتحان</h3>
+    <div class="example">
+      <div class="example-head"><span class="badge badge-outline">تفكير نقدي</span><span class="example-title">لماذا يجب التحقق من شروط الاستخدام والإشارة إلى المصدر حتى عندما تكون البيانات مجانية ومفتوحة؟</span></div>
+      <p><span class="q-label">نموذج الإجابة:</span> لأن «المفتوحة» تعني إتاحة الوصول وفق ترخيص، لا التنازل عن الحقوق والمسؤوليات. فشروط الاستخدام تحدد ما يمكن فعله بالبيانات: الاستخدام، وإعادة النشر، والتعديل، والاستشهاد. والالتزام بها يحمي حقوق الجهة المنتجة ويمنع استخدام البيانات في سياق مخالف لترخيصها. أما الإشارة إلى المصدر فتحقق ثلاثة أهداف: توثيق أصل البيانات، وتمكين الآخرين من العثور عليها والتحقق منها، وتقييم منهج التحليل. ومع ذلك، فالإسناد لا يثبت صحة البيانات؛ لذلك يبقى على الباحث تقييم جودة المصدر والمنهج، والتحقق من التعريفات وتاريخ التحديث قبل بناء الاستنتاجات.</p>
+    </div>
+
+    <div class="mistakes">
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-danger"/></svg> أخطاء شائعة</h4>
+      <ul>
+        <li><strong>«مفتوحة يعني بلا ترخيص».</strong> لها شروط استخدام وإسناد يجب احترامها.</li>
+        <li><strong>«API يلغي الشروط».</strong> لا يلغيها؛ اتبع حدود الطلبات وسياسات الحفظ والنشر.</li>
+        <li><strong>«ذكر المصدر يثبت الموثوقية».</strong> يساعد على المراجعة، لكنه لا يثبت الجودة.</li>
+        <li><strong>مقارنة دول بتعريفات مؤشر مختلفة.</strong> يجب التحقق من التعريف والفترة الزمنية.</li>
+        <li><strong>«JSON هي الصيغة الوحيدة».</strong> شائعة جدًا، لكنها ليست الوحيدة.</li>
+      </ul>
+    </div>
+
+    <div class="summary">
+      <h4><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> خلاصة الدرس</h4>
+      <ul>
+        <li>تحقق من: المصدر والجودة، وطريقة الوصول، والترخيص، ومناسبة البيانات للسؤال.</li>
+        <li>مصادر شائعة: World Bank Open Data، وUN Data، وKaggle — لكل منها استخدامات وحدود.</li>
+        <li>API: طلب إلى نقطة نهاية ← استجابة (كثيرًا ما تكون JSON) ← استخدام أو معالجة خطأ.</li>
+        <li>شروط الاستخدام سارية دائمًا، والإسناد إلى المصدر مطلوب.</li>
+        <li>الإسناد لا يثبت الجودة؛ جودة البيانات والمنهج تُقيَّم تقييمًا مستقلًا.</li>
+      </ul>
+    </div>
+
+    <aside class="enrich" aria-label="إثراء للفائقين">
+      <div class="enrich-head"><span class="badge">للفائقين</span><span class="enrich-title">ليست كل «المفتوحة» بالمعنى نفسه</span></div>
+      <p>تختلف التراخيص في ما تسمح به. بعضها يكتفي بالإسناد، وبعضها يفرض مشاركة المشتقات بالترخيص نفسه، وبعضها يضع البيانات في الملك العام دون شروط. لذلك لا يكفي أن ترى كلمة «Open Data» في صفحة المصدر؛ ابحث عن نوع الترخيص واقرأ شروطه. ومن الممارسات الجيدة أن تحفظ مع مشروعك: رابط مجموعة البيانات، وتاريخ الوصول، ورقم الإصدار، ونص الترخيص أو رابطه؛ حتى يمكنك إعادة إنتاج التحليل لاحقًا وتوثيق مصادره بدقة.</p>
+    </aside>
+  </article>
+</section>
